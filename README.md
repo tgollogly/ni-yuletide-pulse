@@ -23,13 +23,13 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 ### Key findings at a glance
 
-<!-- Christmas infographic poster: assets/report/christmas-poster.png · regenerate with python scripts/make_poster.py · embedded here (not in hero). -->
+<!-- Christmas infographic poster: assets/report/christmas-poster.jpg (artist-provided) · embedded here (not in hero). -->
 
 <a id="christmas-poster"></a>
 
-<a href="assets/report/christmas-poster.png"><img src="assets/report/christmas-poster.png" width="480" alt="NI Yuletide Pulse Christmas infographic — warehouse scores, not shop sales" /></a>
+<a href="assets/report/christmas-poster.jpg"><img src="assets/report/christmas-poster.jpg" width="480" alt="NI Yuletide Pulse Christmas infographic — gift interest scores, not shop sales" /></a>
 
-*Christmas poster (DuckDB warehouse) — [full size](assets/report/christmas-poster.png) (1240×1754). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
+*Christmas poster (Thomas Gollogly) — [full size](assets/report/christmas-poster.jpg) (864×1152). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
 
 From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshots/20261128T162500/). **Data fetched `2026-11-28T16:25:00Z`; Wikipedia daily series runs through `2026-11-27`.**
 
@@ -138,7 +138,6 @@ NIYP_ALLOW_LIVE_FETCH=true ni-yuletide-ingest
 # Optional: refresh README/report charts and hero art
 python scripts/generate_report_charts.py
 python scripts/make_hero.py
-python scripts/make_poster.py
 
 # API + dashboard
 uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8080
