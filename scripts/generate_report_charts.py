@@ -37,7 +37,6 @@ from scripts.chart_style import (  # noqa: E402
     draw_band_badge,
     festive_score_cmap,
     gift_colour,
-    gift_legend_handles,
     heatmap_text_for_value,
     label_contrast_on_bar,
     prepare_figure,
@@ -133,7 +132,7 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
         "Grouped bars = top three gifts per council; colours match the gift ranking chart. Y-axis 60–75 (not from zero).",
         SOURCE_FOOTER,
     )
-    fig.subplots_adjust(top=0.72, bottom=0.22, left=0.10, right=0.98)
+    fig.subplots_adjust(top=0.78, bottom=0.22, left=0.10, right=0.98)
     x = np.arange(n_cities)
     bar_w = 0.24
     offsets = (np.arange(n_groups) - (n_groups - 1) / 2) * bar_w
@@ -184,16 +183,17 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
                 zorder=4,
             )
 
-    handles = [Patch(facecolor=c, edgecolor="white", label=lab) for lab, c in gift_legend_handles()]
-    ax.legend(
+    legend_gifts = ["Board Games", "Local Experience Voucher", "Insulated Thermal Mug"]
+    handles = [Patch(facecolor=gift_colour(lab), edgecolor="white", label=lab) for lab in legend_gifts]
+    fig.legend(
         handles=handles,
         loc="upper center",
-        bbox_to_anchor=(0.5, 1.02),
+        bbox_to_anchor=(0.52, 0.96),
         ncol=3,
         frameon=False,
         fontsize=10,
         handlelength=1.2,
-        columnspacing=1.4,
+        columnspacing=1.6,
     )
     path = OUT_DIR / "per-city-top-signal.png"
     fig.savefig(path, bbox_inches="tight")

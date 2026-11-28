@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="28" viewBox="0 0 640 28" role="img" aria-label="Festive divider">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1B6B3A"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#C41E3A"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="13" width="640" height="2" fill="url(#g)" opacity="0.55"/>
+  <circle cx="80" cy="14" r="5" fill="#1B6B3A"/>
+  <circle cx="200" cy="14" r="5" fill="#C9A227"/>
+  <circle cx="320" cy="14" r="5" fill="#C41E3A"/>
+  <circle cx="440" cy="14" r="5" fill="#C9A227"/>
+  <circle cx="560" cy="14" r="5" fill="#1B6B3A"/>
+</svg>

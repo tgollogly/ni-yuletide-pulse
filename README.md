@@ -1,6 +1,9 @@
 # NI Yuletide Pulse
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![Christmas 2026](https://img.shields.io/badge/season-Christmas%202026-C41E3A?style=flat-square)](#key-findings-at-a-glance)
+[![Signals not sales](https://img.shields.io/badge/disclaimer-not%20retail%20sales-1B6B3A?style=flat-square)](LEGAL_DISCLAIMER.md)
+[![Data OGL v3](https://img.shields.io/badge/data-OGL%20v3-C9A227?style=flat-square)](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
 [![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-pytest-brightgreen.svg)](tests/)
 
@@ -8,7 +11,13 @@ Spec-driven research engine for **Christmas gift trend signals** across five Nor
 
 ![NI Yuletide Pulse — Christmas 2026 banner](assets/hero-ni-yuletide-pulse.png)
 
-## What this is
+*Yuletide tagline: open-data signals for five councils—festive curiosity, not the Christmas ledger.*
+
+![Festive section divider](assets/christmas-divider.svg)
+
+> **Validation (2026-11-28T21:20:38Z UTC):** Warehouse, snapshot `20261128T162500`, Wikimedia REST, and NISRA **`MYE01T09`** re-checked — all **pass**; see [Validation](reports/2026-christmas-report.md#validation) in the report.
+
+## 🎄 What this is
 
 NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies, stores them in a local **DuckDB** warehouse, applies a documented scoring model to produce a `validated_demand_score` per gift and city, and serves results through a **REST API**, **HTML dashboard**, and **PDF report**. It is a portfolio-grade demonstration of **spec-driven development (SDD)**: requirements, architecture, and tasks live under `specs/` and are reflected in tests and compliance docs. Scores are **statistical estimates** for research and visualization—not audited retail sales data.
 
@@ -35,7 +44,16 @@ From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshot
 
 **Provenance:** `data fetched 2026-11-28T16:25:00Z` · **Wikipedia data runs to `2026-11-27`** · manifest [`fetch_manifest.json`](data/raw/snapshots/20261128T162500/fetch_manifest.json)
 
-## Live results (fetched 2026-11-28)
+### Six verified facts (snapshot `20261128T162500`)
+
+1. **30** scored city×gift rows; all **VALIDATED** with **HIGH** rule confidence—not market proof.
+2. **60** live + **60** proxy trend signal rows; Wikipedia **global**, not council-specific.
+3. **NISRA `MYE01T09`** mid-year estimates, year **2025**, **40** live demographic rows.
+4. Top council leader: **Board Games** **72.27** (Lisburn); lowest council mean **68.74** (Newry).
+5. Wikipedia last daily point on every article: **2026-11-27** (re-confirmed live **2026-11-28T21:20:38Z**).
+6. **Not retail sales**—`validated_demand_score` is a public-signal blend only.
+
+## ❄️ Live results (fetched 2026-11-28)
 
 > Public **signals**, not retail POS data. Full provenance, HTTP codes, and failures are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** and [`data/raw/snapshots/20261128T162500/fetch_manifest.json`](data/raw/snapshots/20261128T162500/fetch_manifest.json).
 
@@ -46,7 +64,7 @@ From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshot
 | NISRA PxStat **mid-year estimates** (`MYE01T09`) | 40 / 40 | `ws-data.nisra.gov.uk` 200 |
 | Wikimedia Pageviews (6 articles; **global** `en.wikipedia`; thermal mug → `Vacuum_flask`) | 30 / 30 | same series per gift × all councils |
 | OpenDataNI package metadata | 30 / 30 | `admin.opendatani.gov.uk` 200 |
-| Google Trends (`pytrends`, GB-NIR) | 0–10 / 30 | often **429** in automation |
+| Google Trends (`pytrends`, GB-NIR) | 0 / 30 | **429** in snapshot `20261128T162500` |
 | Reddit public JSON | 0 / 30 | 403 Blocked — flat fallback when blocked |
 | **Total live-enriched signals** | **60 / 120** (latest run) | 60 proxy fallback rows |
 
@@ -55,7 +73,7 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 1. **Board Games** leads (**71.71** mean score across councils).
 2. **Local Experience Voucher** second (**71.08** mean).
 3. **Insulated Thermal Mug** third (**70.43** mean).
-3. All **30** scored rows remain **VALIDATED** (≥2 source keys present); **HIGH** confidence — rule satisfaction, not market proof.
+4. All **30** scored rows remain **VALIDATED** (≥2 source keys present); **HIGH** confidence — rule satisfaction, not market proof.
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)
 
@@ -63,13 +81,13 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 
 ![Per-city leading signal](assets/report/per-city-top-signal.png)
 
-*How to read:* Three grouped bars per council (top 3 gifts); colours = gift palette from the ranking chart; y-axis zoom 60–75 (not from zero).
+*How to read:* Three grouped bars per council (top 3 gifts); legend shows Board Games, Voucher, and Thermal Mug only; y-axis zoom 60–75 (not from zero).
 
 ![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
 
 *How to read:* Each panel uses the same gift colour as the ranking chart; lines are global en.wikipedia 7-day means.
 
-## How it works
+## ⭐ How it works
 
 ```mermaid
 flowchart LR
@@ -99,7 +117,7 @@ flowchart LR
 3. **FastAPI** exposes trending gifts, city demographics, audits, health, and report routes.
 4. **Dashboard** and **PDF** reuse the same scored views for a consistent story.
 
-## Quickstart
+## 🔔 Quickstart
 
 ```bash
 python3.12 -m venv .venv
