@@ -12,7 +12,8 @@ RAW_DIR: Final[Path] = DATA_DIR / "raw"
 WAREHOUSE_PATH: Final[Path] = DATA_DIR / "warehouse.duckdb"
 REPORTS_DIR: Final[Path] = REPO_ROOT / "reports"
 ASSETS_DIR: Final[Path] = REPO_ROOT / "assets"
-HERO_IMAGE: Final[Path] = ASSETS_DIR / "hero-ni-yuletide-pulse.png"
+IMAGE_RELEASE_SUFFIX: Final[str] = "-v2026xmas"
+HERO_IMAGE: Final[Path] = ASSETS_DIR / f"hero-ni-yuletide-pulse{IMAGE_RELEASE_SUFFIX}.png"
 DEFAULT_PDF: Final[Path] = REPORTS_DIR / "ni_xmas_trends_report.pdf"
 
 OGL_ATTRIBUTION: Final[str] = (

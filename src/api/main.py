@@ -13,6 +13,7 @@ from src.api.routers import demographics, gifts, pipeline, reports
 from src.api.schemas import ApiMetadata
 from src.config import (
     ASSETS_DIR,
+    HERO_IMAGE,
     LEGAL_DISCLAIMER_SHORT,
     LGD_REGISTRY,
     OGL_ATTRIBUTION,
@@ -66,7 +67,7 @@ def dashboard() -> str:
         f'<span style="background:{c};color:#fff;padding:4px 8px;margin:4px;border-radius:4px;">{k}</span>'
         for k, c in STATUS_COLORS.items()
     )
-    hero = "/assets/hero-ni-yuletide-pulse.png" if (ASSETS_DIR / "hero-ni-yuletide-pulse.png").is_file() else ""
+    hero = f"/assets/{HERO_IMAGE.name}" if HERO_IMAGE.is_file() else ""
     hero_img = f'<img src="{hero}" alt="NI Yuletide Pulse" style="max-width:100%;border-radius:12px;" />' if hero else ""
 
     return f"""<!DOCTYPE html>

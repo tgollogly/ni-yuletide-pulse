@@ -23,7 +23,7 @@ Statistical gift-trend research engine for five NI council areas (LGD): Belfast,
 | REQ-014 | Colors | Belfast #0EA5E9, Derry #10B981, Newry #F59E0B, Lisburn #6366F1, Armagh #F43F5E; badges VALIDATED #16A34A, EMERGING #D97706, HIGH #0284C7. |
 | REQ-015 | Tests | Warehouse/scoring, API/PDF, security/compliance tests traceable to REQ IDs. |
 | REQ-016 | Docs | SECURITY_AUDIT.md with findings and verification. |
-| REQ-017 | Asset | Non-empty `assets/hero-ni-yuletide-pulse.png`. |
+| REQ-017 | Asset | Non-empty `assets/hero-ni-yuletide-pulse-v2026xmas.png`. |
 
 ## Non-Goals
 Official government endorsement, retail POS ingestion, financial advice, or PII processing.

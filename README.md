@@ -9,11 +9,11 @@
 
 Spec-driven research engine for **Christmas gift trend signals** across five Northern Ireland council areas—**Belfast**, **Derry/Londonderry**, **Newry**, **Lisburn**, and **Armagh**—aligned to demographic cohorts. Built with **Python 3.12+**, **DuckDB**, and **FastAPI**, using **open and aggregated public data** only.
 
-![NI Yuletide Pulse — Christmas 2026 banner](assets/hero-ni-yuletide-pulse.png)
+![NI Yuletide Pulse — Christmas 2026 banner](assets/hero-ni-yuletide-pulse-v2026xmas.png)
 
 *Festive open-data signals for five Northern Ireland councils, not shop sales.*
 
-![Festive section divider](assets/christmas-divider.svg)
+![Festive section divider](assets/christmas-divider-v2026xmas.svg)
 
 > **Validation (2026-11-28T21:20:38Z UTC):** Warehouse, snapshot `20261128T162500`, Wikimedia REST, and NISRA **`MYE01T09`** re-checked — all **pass**; see [Validation](reports/2026-christmas-report.md#validation) in the report.
 
@@ -23,13 +23,13 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 ### Key findings at a glance
 
-<!-- Christmas infographic poster: assets/report/christmas-poster.jpg · embedded here (not in hero). -->
+<!-- Christmas infographic poster: assets/report/christmas-poster-v2026xmas.jpg · embedded here (not in hero). -->
 
 <a id="christmas-poster"></a>
 
-<a href="assets/report/christmas-poster.jpg"><img src="assets/report/christmas-poster.jpg" width="480" alt="NI Yuletide Pulse Christmas infographic — gift interest scores, not shop sales" /></a>
+<a href="assets/report/christmas-poster-v2026xmas.jpg"><img src="assets/report/christmas-poster-v2026xmas.jpg" width="480" alt="NI Yuletide Pulse Christmas infographic — gift interest scores, not shop sales" /></a>
 
-*Poster: Thomas Gollogly — [full size](assets/report/christmas-poster.jpg) (864×1152). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
+*Poster: Thomas Gollogly — [full size](assets/report/christmas-poster-v2026xmas.jpg) (864×1152). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
 
 From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshots/20261128T162500/). **Data fetched `2026-11-28T16:25:00Z`; Wikipedia daily series runs through `2026-11-27`.**
 
@@ -83,15 +83,15 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 3. **Insulated Thermal Mug** third (**70.43** mean).
 4. All **30** scored rows remain **VALIDATED** (≥2 source keys present); **HIGH** confidence — rule satisfaction, not market proof.
 
-![Top gifts overall](assets/report/top-gifts-overall.png)
+![Top gifts overall](assets/report/top-gifts-overall-v2026xmas.png)
 
 *How to read:* Each bar is one gift (Okabe–Ito colour); **★ #1** has a gold edge. The badge shows the demand band (Strong / Moderate / Weaker)—not the bar colour. Scores are not sales.
 
-![Per-city leading signal](assets/report/per-city-top-signal.png)
+![Per-city leading signal](assets/report/per-city-top-signal-v2026xmas.png)
 
 *How to read:* Three grouped bars per council (top 3 gifts); legend shows Board Games, Voucher, and Thermal Mug only; y-axis zoom 60–75 (not from zero).
 
-![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
+![Live Wikipedia attention](assets/report/live-pageviews-trend-v2026xmas.png)
 
 *How to read:* Each panel uses the same gift colour as the ranking chart; lines are global en.wikipedia 7-day means.
 
