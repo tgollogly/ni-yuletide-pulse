@@ -20,7 +20,16 @@ import numpy as np  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from scripts.chart_style import GIFT_LINE_COLORS, prepare_figure  # noqa: E402
+from scripts.chart_style import (  # noqa: E402
+    GIFT_LINE_COLORS,
+    INK,
+    SCORE_BAND_CAPTION,
+    annotate_horizontal_bar_values,
+    label_contrast_on_bar,
+    prepare_figure,
+    score_band_colour,
+    score_heatmap_norm,
+)
 from src.ingestion.catalog import GIFT_WIKI_ARTICLE, GIFT_WIKI_LABEL  # noqa: E402
 
 OUT_DIR = REPO / "assets" / "report"
@@ -50,9 +59,8 @@ def _wrap(label: str, width: int = 18) -> str:
     return "\n".join(textwrap.wrap(label, width=width)) if len(label) > width else label
 
 
-def _heatmap_text_color(value: float, vmin: float, vmax: float) -> str:
-    t = (value - vmin) / max(vmax - vmin, 1e-6)
-    return "white" if t > 0.55 else "#0f172a"
+def _heatmap_text_color(value: float) -> str:
+    return label_contrast_on_bar(score_band_colour(value))
 
 
 def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
@@ -62,14 +70,32 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
         FROM v_scored_gifts GROUP BY gift_label, gift_slug ORDER BY avg_score DESC
         """
     ).fetchdf()
+    labels = df["gift_label"].tolist()
+    scores = df["avg_score"].tolist()
+    top_label = labels[0] if labels else ""
     fig, ax = prepare_figure(
-        (10.5, 5.8), "Gift categories ranked", "Mean score across five council areas", SOURCE_FOOTER
+        (10.5, 6.4),
+        "Which gifts show the strongest demand signals this Christmas?",
+        "Score 0–100 (higher = stronger blended public-interest signals; not retail sales). "
+        + SCORE_BAND_CAPTION,
+        SOURCE_FOOTER,
+        with_score_legend=True,
     )
-    bars = ax.barh(df["gift_label"][::-1], df["avg_score"][::-1], color="#0072B2", height=0.65, zorder=3)
-    for bar, val in zip(bars, df["avg_score"][::-1], strict=True):
-        ax.text(val + 0.4, bar.get_y() + bar.get_height() / 2, f"{val:.2f}", va="center", fontsize=9, zorder=4)
-    ax.set_xlabel("Average validated_demand_score (all councils)")
-    ax.set_xlim(0, min(100, float(df["avg_score"].max()) + 10))
+    rev_labels = labels[::-1]
+    rev_scores = scores[::-1]
+    bar_colours = [score_band_colour(v) for v in rev_scores]
+    bars = ax.barh(rev_labels, rev_scores, color=bar_colours, height=0.62, zorder=3)
+    ylabels = [f"{lab}  (#1)" if lab == top_label else lab for lab in rev_labels]
+    ax.set_yticks(range(len(rev_labels)))
+    ax.set_yticklabels(ylabels)
+    for tick, lab in zip(ax.get_yticklabels(), rev_labels, strict=True):
+        if lab == top_label:
+            tick.set_fontweight("bold")
+            tick.set_fontsize(13)
+    annotate_horizontal_bar_values(ax, bars, rev_scores)
+    ax.set_xlabel("Average demand score (all councils)")
+    ax.set_xlim(0, 100)
+    ax.tick_params(axis="both", labelsize=13)
     path = OUT_DIR / "top-gifts-overall.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -85,29 +111,43 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
         ORDER BY city_name
         """
     ).fetchdf()
-    scores = df["validated_demand_score"].tolist()
-    y_min, y_max = max(0, min(scores) - 12), max(scores) + 8
     fig, ax = prepare_figure(
-        (12, 6.8),
-        "Leading gift signal per council",
-        f"Y-axis zoomed ({y_min:.0f}–{y_max:.0f}) to highlight spread",
+        (12, 7.0),
+        "Leading gift signal in each council area",
+        "Bar height = top gift score in that council; colour = same score bands as other charts. "
+        + SCORE_BAND_CAPTION,
         SOURCE_FOOTER,
+        with_score_legend=True,
     )
     x = np.arange(len(df))
-    bars = ax.bar(x, df["validated_demand_score"], color=df["color_hex"], width=0.62, zorder=3)
+    vals = df["validated_demand_score"].tolist()
+    bar_colours = [score_band_colour(v) for v in vals]
+    bars = ax.bar(x, vals, color=bar_colours, width=0.62, zorder=3)
     ax.set_xticks(x)
-    ax.set_xticklabels([_wrap(f"{r.city_name}\n{r.gift_label}", 22) for r in df.itertuples()], fontsize=9)
-    fig.subplots_adjust(bottom=0.28)
-    ax.set_ylabel("validated_demand_score")
-    ax.set_ylim(y_min, y_max)
-    for bar, row in zip(bars, df.itertuples(), strict=True):
+    xt = []
+    for r in df.itertuples():
+        xt.append(f"{r.city_name}\n{r.gift_label}")
+    ax.set_xticklabels([_wrap(t, 24) for t in xt], fontsize=12)
+    for tick, row in zip(ax.get_xticklabels(), df.itertuples(), strict=True):
+        tick.set_color(row.color_hex)
+        tick.set_fontweight("600")
+    fig.subplots_adjust(bottom=0.30)
+    ax.set_ylabel("Demand score (0–100)")
+    ax.set_ylim(0, 100)
+    ax.tick_params(axis="y", labelsize=13)
+    for bar, val in zip(bars, vals, strict=True):
+        fc = score_band_colour(val)
+        y = val - 3 if val > 12 else val + 1.2
+        va = "top" if val > 12 else "bottom"
         ax.text(
             bar.get_x() + bar.get_width() / 2,
-            bar.get_height() + 0.35,
-            f"{row.validated_demand_score:.2f}",
+            y,
+            f"{val:.1f}",
             ha="center",
-            fontsize=10,
+            va=va,
+            fontsize=13,
             fontweight="600",
+            color=label_contrast_on_bar(fc) if val > 12 else INK,
             zorder=4,
         )
     path = OUT_DIR / "per-city-top-signal.png"
@@ -128,29 +168,34 @@ def chart_heatmap(con: duckdb.DuckDBPyConnection) -> Path:
             row = df[(df["city_name"] == city) & (df["gift_label"] == gift)]
             if not row.empty:
                 grid[i, j] = float(row.iloc[0]["validated_demand_score"])
-    vmin, vmax = max(0, grid.min() - 5), min(100, grid.max() + 5)
+    norm, cmap = score_heatmap_norm()
     fig, ax = prepare_figure(
-        (11.5, 6.2), "Council × gift score heatmap", "Warehouse view aligned with API", SOURCE_FOOTER
+        (11.5, 6.6),
+        "Demand score by council and gift",
+        "Cell colour uses the same score bands as the bar charts. " + SCORE_BAND_CAPTION,
+        SOURCE_FOOTER,
+        with_score_legend=True,
     )
     ax.grid(False)
-    cmap = plt.colormaps.get_cmap("BuGn")
-    im = ax.imshow(grid, aspect="auto", cmap=cmap, vmin=vmin, vmax=vmax, zorder=1)
+    im = ax.imshow(grid, aspect="auto", cmap=cmap, norm=norm, zorder=1)
     # Thin white cell borders via minor grid
     ax.set_xticks(np.arange(-0.5, len(gifts), 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(cities), 1), minor=True)
     ax.grid(which="minor", color="white", linestyle="-", linewidth=1.2, zorder=2)
     ax.tick_params(which="minor", bottom=False, left=False)
     ax.set_xticks(range(len(gifts)))
-    ax.set_xticklabels([_wrap(g, 12) for g in gifts], rotation=40, ha="right", fontsize=8)
-    fig.subplots_adjust(bottom=0.26)
+    ax.set_xticklabels([_wrap(g, 12) for g in gifts], rotation=40, ha="right", fontsize=12)
+    fig.subplots_adjust(bottom=0.28)
     ax.set_yticks(range(len(cities)))
-    ax.set_yticklabels(cities)
+    ax.set_yticklabels(cities, fontsize=13)
     for i in range(len(cities)):
         for j in range(len(gifts)):
-            col = _heatmap_text_color(grid[i, j], vmin, vmax)
-            ax.text(j, i, f"{grid[i, j]:.0f}", ha="center", va="center", fontsize=7.5, color=col, zorder=3)
-    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
-    cbar.set_label("Score")
+            val = grid[i, j]
+            col = _heatmap_text_color(val)
+            ax.text(j, i, f"{val:.0f}", ha="center", va="center", fontsize=12, fontweight="600", color=col, zorder=3)
+    cbar = fig.colorbar(im, ax=ax, fraction=0.028, pad=0.02, ticks=[33.5, 68.5, 85.0])
+    cbar.ax.set_yticklabels([f"Weaker (<67)", f"Moderate", f"Strong (≥70)"], fontsize=10)
+    cbar.set_label("Demand score (0–100)", fontsize=11)
     path = OUT_DIR / "score-heatmap.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)

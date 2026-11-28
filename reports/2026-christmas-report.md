@@ -2,9 +2,31 @@
 
 > **Not retail sales data.** These are public **signals** scored into `validated_demand_score` — useful for the portfolio pipeline, not the high street ledger.
 
-**Live fetch (UTC):** 2026-11-28T16:20:43Z  
+**Data fetched:** `2026-11-28T16:25:00Z`  
+**Wikipedia series ends:** `2026-11-27`  
 **Repro snapshot:** `data/raw/snapshots/20261128T162500/`  
 **Engine:** 0.1.0
+
+## Key findings at a glance
+
+- **#1 gift category:** **Board Games** (**71.71** mean score), then **Local Experience Voucher** (**71.08**) and **Insulated Thermal Mug** (**70.43**).
+- **Council scores (modelled spread, not local live demand):** Means **69.50** (Lisburn) → **68.74** (Newry), **0.76** apart—driven by **NISRA mid-year population estimates** and cohort fit, not council-specific trend APIs. Each council’s top row is **Board Games** (**72.27**–**71.28**). Matrix range **64.5–72.27**.
+- **Wikipedia (global `en.wikipedia`, same value every council):** 7-day means — **Board_game** **530 → 585** into mid-November, **545** at **2026-11-27**; **Gin** daily low **676** on **2026-11-09**, 7-day mean **875** by **2026-11-27**; **Gift_card**, **STEM**, **Smart_speaker** ease to **58**, **46**, **38** vs early-November **72**, **59**, **44**.
+- **Ingest mix:** **60 / 120** trend rows live-enriched; **60** proxy. Wikimedia **30/30**, OpenDataNI **30/30**; Reddit **0/30** (403); Google Trends **0/30** live (429).
+
+> [!TIP]
+> **Expert verdict:** Ranks favour **at-home and experience-style gifts** in this **heuristic blend**—not audited NI retail demand. **Wikipedia series are worldwide English Wikipedia traffic**, copied to every council; they do not prove local appetite. **NISRA MYE figures are annual mid-year population estimates**, so per-council differences are demographic weighting, not live council-level signals. **60/120** live trend rows and absent Reddit/Trends keep confidence **moderate**; rule-based HIGH flags are not market proof. Better NI insight needs geo-specific data and sales aggregates we do not ingest.
+
+## Data sources & scope
+
+| Layer | Dataset | Geographic / temporal honesty |
+|-------|---------|------------------------------|
+| Demographics | NISRA PxStat **`MYE01T09`** (MYE **2025** in this run) | **Annual mid-year estimates** by council and age band (OGL v3)—not real-time population. |
+| Wikimedia | Pageviews REST, six articles | **Global** `en.wikipedia` daily views; **not** filtered to Northern Ireland. Ingest stores **one series per gift** and applies it to **all five councils**. |
+| OpenDataNI | CKAN `package_show` | Metadata / provenance for MYE package. |
+| Google Trends / Reddit | `pytrends` / public JSON | **No live rows** in this snapshot (429 / 403); proxy values used in scoring. |
+
+**Lineage:** `data fetched 2026-11-28T16:25:00Z` · **Wikipedia data runs to `2026-11-27`** · [`fetch_manifest.json`](../data/raw/snapshots/20261128T162500/fetch_manifest.json)
 
 ## Why the earlier run had 0/120 live rows
 
@@ -14,10 +36,10 @@ The Wikimedia URL used `en.wikipedia.org` in the path segment. The Pageviews API
 
 | Layer | Live rows | Source | HTTP / notes |
 |-------|----------:|--------|----------------|
-| Demographics | **40 / 40** | NISRA PxStat `MYE01T09` JSON-stat | `ws-data.nisra.gov.uk` **200** (1,056,189 bytes), year **2025** |
-| Wikimedia pageviews | **30 / 30** | 6 gift articles × all councils | `wikimedia.org` **200** (59-day series each) |
+| Demographics | **40 / 40** | NISRA PxStat **`MYE01T09` mid-year estimates** | `ws-data.nisra.gov.uk` **200**, reference year **2025** |
+| Wikimedia pageviews | **30 / 30** | 6 gifts × 5 councils (**same global series per gift**) | `en.wikipedia` **worldwide** traffic; **59** daily points through **2026-11-27** |
 | OpenDataNI package | **30 / 30** | `package_show?id=mye01t09` | `admin.opendatani.gov.uk` **200** |
-| Google Trends (`pytrends`) | **10 / 30** | `GB-NIR` keywords | **2 / 6** keywords returned data; others **429** or empty |
+| Google Trends (`pytrends`) | **0 / 30** live | `GB-NIR` keywords | **429** in this snapshot—proxy fallback only |
 | Reddit r/northernireland | **0 / 30** | public JSON | **403 Blocked** (`www` + `old`) |
 | **Trend signals total** | **60 / 120** live-enriched (latest) | | **60** proxy fallback rows |
 | Scored warehouse | 30 city × gift | DuckDB | |
@@ -37,6 +59,8 @@ Per-origin live counts (latest): `wikimedia_pageviews_live` **30**, `opendata_ni
 
 ### Wikimedia articles (last daily views in series)
 
+Global **`en.wikipedia`** traffic (not NI-specific); the same daily value is attached to each council in the warehouse.
+
 | Gift | Article | Last views |
 |------|---------|----------:|
 | Craft Gin Gift Set | `Gin` | 942 |
@@ -50,9 +74,7 @@ Per-origin live counts (latest): `wikimedia_pageviews_live` **30**, `opendata_ni
 
 | Keyword | Result |
 |---------|--------|
-| `board games` | index **14** → live (all councils) |
-| `experience voucher` | index **0** → live (flat) |
-| `smart speaker`, `gin gift`, `stem toys`, `travel mug` | **429 / empty** → proxy fallback |
+| All six gift keywords | **429** in this snapshot → **proxy fallback** (0 live trend rows) |
 
 Full HTTP diagnostics: [`fetch_manifest.json`](../data/raw/snapshots/20261128T162500/fetch_manifest.json).
 
@@ -74,15 +96,27 @@ Generated by [`scripts/generate_report_charts.py`](../scripts/generate_report_ch
 
 ![Top gifts](../assets/report/top-gifts-overall.png)
 
+*How to read:* Bars rank mean demand score (0–100) across councils; colour = shared score bands; **#1** is bold; not retail sales data.
+
 ![Per council leader](../assets/report/per-city-top-signal.png)
+
+*How to read:* Top gift per council; bar colour = score band; coloured council labels identify place only.
 
 ![Score heatmap](../assets/report/score-heatmap.png)
 
+*How to read:* Every cell is a council×gift score; colour uses the same ≥70 / 67–69.9 / &lt;67 bands as the bar charts.
+
 ![Live Wikipedia trend](../assets/report/live-pageviews-trend.png)
+
+*How to read:* Smoothed Wikipedia pageview trends per mapped article—public attention proxy, not the warehouse score.
 
 ![Live vs proxy rows](../assets/report/live-vs-proxy-signals.png)
 
+*How to read:* Count of signal rows fetched live versus deterministic fallbacks in the latest ingest snapshot.
+
 ![Cohort view](../assets/report/cohort-breakdown.png)
+
+*How to read:* Population share by cohort (bars) beside mean demand score for gifts tagged to that cohort (right axis).
 
 ## Top 12 city × gift scores
 
@@ -114,4 +148,4 @@ To replay without network: use `data/raw/snapshots/20261128T162043/` and set `NI
 
 ## Attribution
 
-Contains public sector information licensed under the **Open Government Licence v3.0**. **Source: NISRA / OpenDataNI.** Wikimedia data via the [Pageviews API](https://wikimedia.org/api/rest_v1/). See [LEGAL_DISCLAIMER.md](../LEGAL_DISCLAIMER.md).
+Contains public sector information licensed under the **Open Government Licence v3.0**. **Source: NISRA / OpenDataNI** (mid-year population estimates). Wikimedia [Pageviews API](https://wikimedia.org/api/rest_v1/) provides **global English Wikipedia** article traffic—not NI-specific; replicated per council in this pipeline. See [LEGAL_DISCLAIMER.md](../LEGAL_DISCLAIMER.md).

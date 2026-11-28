@@ -12,6 +12,29 @@ Spec-driven research engine for **Christmas gift trend signals** across five Nor
 
 NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies, stores them in a local **DuckDB** warehouse, applies a documented scoring model to produce a `validated_demand_score` per gift and city, and serves results through a **REST API**, **HTML dashboard**, and **PDF report**. It is a portfolio-grade demonstration of **spec-driven development (SDD)**: requirements, architecture, and tasks live under `specs/` and are reflected in tests and compliance docs. Scores are **statistical estimates** for research and visualization—not audited retail sales data.
 
+### Key findings at a glance
+
+From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshots/20261128T162500/). **Data fetched `2026-11-28T16:25:00Z`; Wikipedia daily series runs through `2026-11-27`.**
+
+- **Top gift overall:** **Board Games** (**71.71** mean `validated_demand_score` across councils), ahead of **Local Experience Voucher** (**71.08**) and **Insulated Thermal Mug** (**70.43**); weakest category mean is **Kids STEM Kit** (**65.03**).
+- **Council score spread (not local live demand):** means run **69.50** (Lisburn) to **68.74** (Newry)—**0.76** points—because **NISRA mid-year population estimates** and cohort fit shift the model per council. **Wikimedia pageviews are global English Wikipedia traffic** (worldwide, not NI-filtered) and the **same series is applied to every council**; small council gaps are **not** evidence of area-specific shopping intent. Every council’s #1 row is **Board Games** (**72.27**–**71.28** leaders; full matrix **64.5**–**72.27**).
+- **Wikipedia attention (global en.wikipedia, 7-day rolling mean):** **Board game** rose from **530**/day (week to **2026-11-01**) to **585** by mid-November, then **545** at **2026-11-27**. **Gin** dipped to a **676** daily low on **2026-11-09**, 7-day mean **818** → **875** by **2026-11-27** (latest daily **942**). **Gift card**, **STEM**, and **Smart speaker** 7-day means end lower (**58**, **46**, **38**) than early November (**72**, **59**, **44**).
+- **Live vs proxy:** **60 / 120** trend-signal rows live-enriched (**30** Wikimedia + **30** OpenDataNI); **60** proxy rows (Reddit **403**, Google Trends **429** in this snapshot). Demographics live **40 / 40**.
+
+> [!NOTE]
+> **Expert verdict:** Category ranks (**board games** and experience-style gifts ahead of tech/STEM) reflect a **blended public-signal model**, not POS data. **Wikipedia inputs are global article traffic**, duplicated across councils—useful for “is this topic hot in English Wikipedia?” not “what is Belfast searching?”. **NISRA MYE inputs are annual mid-year population estimates**, so council shading is demographic structure, not real-time local demand. Confidence stays **moderate** (**60/120** live trend rows, heavy proxying). Stronger NI Christmas briefings would need **geo-specific** search or sales data, stable Reddit/Trends access, and repeated ingests—not available here.
+
+### Data sources (this run)
+
+| Source | What it is | Scope / caveat |
+|--------|------------|----------------|
+| **NISRA PxStat `MYE01T09`** | [Mid-year population estimates](https://www.nisra.gov.uk/) by council & age band (MYE **2025** in this fetch) | **Annual** official estimates—not live footfall. OGL v3. |
+| **Wikimedia Pageviews API** | Daily views for six `en.wikipedia` articles | **Global** English Wikipedia; **not** Northern Ireland–specific. One series per gift **reused for all five councils** in scoring. |
+| **OpenDataNI CKAN** | Package metadata for the demographics dataset | Provenance check only. |
+| **Google Trends / Reddit** | Optional trend proxies | **0** live Google rows and **0** Reddit rows in snapshot `20261128T162500`; proxies filled in. |
+
+**Provenance:** `data fetched 2026-11-28T16:25:00Z` · **Wikipedia data runs to `2026-11-27`** · manifest [`fetch_manifest.json`](data/raw/snapshots/20261128T162500/fetch_manifest.json)
+
 ## Live results (fetched 2026-11-28)
 
 > Public **signals**, not retail POS data. Full provenance, HTTP codes, and failures are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** and [`data/raw/snapshots/20261128T162500/fetch_manifest.json`](data/raw/snapshots/20261128T162500/fetch_manifest.json).
@@ -20,8 +43,8 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 | Source | Live rows | Status |
 |--------|----------:|--------|
-| NISRA PxStat demographics | 40 / 40 | `ws-data.nisra.gov.uk` 200 |
-| Wikimedia Pageviews (6 articles; thermal mug → `Vacuum_flask`) | 30 / 30 | `wikimedia.org` 200 |
+| NISRA PxStat **mid-year estimates** (`MYE01T09`) | 40 / 40 | `ws-data.nisra.gov.uk` 200 |
+| Wikimedia Pageviews (6 articles; **global** `en.wikipedia`; thermal mug → `Vacuum_flask`) | 30 / 30 | same series per gift × all councils |
 | OpenDataNI package metadata | 30 / 30 | `admin.opendatani.gov.uk` 200 |
 | Google Trends (`pytrends`, GB-NIR) | 0–10 / 30 | often **429** in automation |
 | Reddit public JSON | 0 / 30 | 403 Blocked — flat fallback when blocked |
@@ -36,9 +59,15 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)
 
+*How to read:* Each bar is the average demand score (0–100) across councils; colour = band (strong ≥70, moderate 67–69.9, weaker &lt;67); **#1** is the top gift; higher means stronger public-interest signals, not sales.
+
 ![Per-city leading signal](assets/report/per-city-top-signal.png)
 
+*How to read:* Each bar is the highest-scoring gift in that council; bar colour matches the same score bands; the council name tint shows which area (not the score).
+
 ![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
+
+*How to read:* Seven-day rolling mean of English Wikipedia daily views per gift article—useful context for interest, separate from the blended demand score.
 
 ## How it works
 
@@ -125,7 +154,7 @@ pytest
 Requirements-first SDD under `specs/001-ni-xmas-trends/`, implemented in `src/` with pytest coverage and security/compliance tests.
 
 **Which data does it use?**  
-Live-first when `NIYP_ALLOW_LIVE_FETCH=true`: **NISRA PxStat** cube `MYE01T09`, **Wikimedia Pageviews REST**, **OpenDataNI CKAN**, optional **Google Trends** (`pytrends`, GB-NIR), and Reddit when not blocked. Each run writes a dated folder under `data/raw/snapshots/` plus `fetch_manifest.json` (HTTP status per host). Tests replay the committed snapshot with live fetch disabled.
+Live-first when `NIYP_ALLOW_LIVE_FETCH=true`: **NISRA PxStat mid-year population estimates** (`MYE01T09`), **global English Wikipedia** pageviews via the Pageviews REST API (not geo-filtered to NI—replicated per council in the warehouse), **OpenDataNI CKAN**, optional **Google Trends** (`pytrends`, GB-NIR), and Reddit when not blocked. Each run writes `data/raw/snapshots/<id>/` plus `fetch_manifest.json` (includes `fetched_at` and per-article date ranges). Tests replay the committed snapshot with live fetch disabled.
 
 **Why did v0.1 show 0 live rows?**  
 Wikimedia used the wrong project segment (`en.wikipedia.org` → **404 invalid route**). Reddit often returns **403** without OAuth.
