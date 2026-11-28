@@ -24,6 +24,17 @@ The Wikimedia URL used `en.wikipedia.org` in the path segment. The Pageviews API
 
 Per-origin live counts (latest): `wikimedia_pageviews_live` **30**, `opendata_ni_package_live` **30** (Google Trends **429** in this ingest).
 
+### Wikimedia gift → article map
+
+| Gift (slug) | en.wikipedia article | Label in charts |
+|-------------|---------------------|-----------------|
+| `smart-home-speaker` | `Smart_speaker` | Smart speaker |
+| `board-games` | `Board_game` | Board games |
+| `craft-gin-set` | `Gin` | Craft gin |
+| `experience-voucher` | `Gift_card` | Gift card |
+| `kids-stem-kit` | `STEM` | STEM |
+| `thermal-mug` | `Vacuum_flask` | Vacuum flask |
+
 ### Wikimedia articles (last daily views in series)
 
 | Gift | Article | Last views |

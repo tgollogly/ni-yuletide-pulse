@@ -2,8 +2,10 @@
 
 | Field | Value |
 |-------|--------|
-| Geometry source | [GADM 4.1](https://gadm.org) — `gadm41_GBR_1.json` (level-1 unit **NorthernIreland**) |
-| Licence | GADM free for academic and non-commercial use; attribution required ([gadm.org/download.html](https://gadm.org/download.html)) |
-| Use in repo | Stylised hero map in `scripts/make_hero.py` (simplified vertices) |
+| Geometry | Union of **26** Natural Earth **1:10m Admin 1** polygons for Northern Ireland districts (`adm0_a3=GBR`) |
+| Licence | **[Public domain](https://www.naturalearthdata.com/about/terms-of-use/)** (Natural Earth — free for any use, no redistribution restriction) |
+| Regenerate | `python scripts/build_ni_outline.py` (requires `shapely` at build time only) |
 
-Council town markers use published WGS84 coordinates (OpenStreetMap/Nominatim-class references), not part of GADM.
+Town glow markers use published WGS84 coordinates for council centres (not part of Natural Earth).
+
+**Previous GADM geometry was removed** — GADM does not permit redistribution in public MIT repos.

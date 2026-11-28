@@ -178,48 +178,38 @@ def chart_live_trend() -> Path:
         return path
 
     data = json.loads(series_path.read_text(encoding="utf-8"))
-    article_rows = [
-        f"{slug}: {GIFT_WIKI_ARTICLE.get(slug, '?')} ({GIFT_WIKI_LABEL.get(slug, slug)})" for slug in sorted(data)
-    ]
-    subtitle = "7-day rolling mean · " + " · ".join(
-        [f"{GIFT_WIKI_LABEL.get(s, s)}→{GIFT_WIKI_ARTICLE.get(s)}" for s in sorted(data)]
-    )
-    if len(subtitle) > 110:
-        subtitle = "7-day rolling mean · articles: " + ", ".join(
-            f"{GIFT_WIKI_LABEL.get(s, s)}=`{GIFT_WIKI_ARTICLE.get(s)}`" for s in sorted(data)
-        )[:180] + "…"
+    items = sorted(data.items())
 
-    fig, ax = prepare_figure(
-        (12, 6.4),
-        "Live Wikipedia attention (gift articles)",
-        subtitle,
-        "Source: Wikimedia Pageviews REST API · en.wikipedia",
-    )
+    fig, axes = plt.subplots(3, 2, figsize=(12, 7.2))
+    fig.subplots_adjust(top=0.82, bottom=0.10, left=0.08, right=0.96, hspace=0.45, wspace=0.25)
+    fig.text(0.08, 0.94, "Live Wikipedia attention (gift articles)", fontsize=15, fontweight="bold", color="#0F172A")
+    fig.text(0.08, 0.895, "7-day rolling mean — see report for gift → article mapping", fontsize=10, color="#64748B")
+    fig.text(0.08, 0.03, "Source: Wikimedia Pageviews REST API · en.wikipedia", fontsize=8, color="#64748B")
 
-    for idx, (slug, points) in enumerate(sorted(data.items())):
+    axes_flat = np.atleast_1d(axes).flat
+    for idx, (slug, points) in enumerate(items):
+        ax = axes_flat[idx]
+        ax.set_axisbelow(True)
+        ax.grid(True, axis="y", color="#E2E8F0", linewidth=0.5, alpha=0.8)
         points = sorted(points, key=lambda p: p["date"])
         dates = [datetime.strptime(p["date"], "%Y%m%d") for p in points][-50:]
-        views = [float(p["views"]) for p in points][-50:]
+        views = [max(1.0, float(p["views"])) for p in points][-50:]
         smooth = _rolling_mean(views, 7)
         color = GIFT_LINE_COLORS[idx % len(GIFT_LINE_COLORS)]
-        label = f"{GIFT_WIKI_LABEL.get(slug, slug)}"
-        ax.plot(dates, smooth, linewidth=2.0, color=color, zorder=3)
-        ax.annotate(
-            label,
-            xy=(dates[-1], smooth[-1]),
-            xytext=(6, 0),
-            textcoords="offset points",
-            fontsize=8,
-            color=color,
-            va="center",
-            zorder=4,
-        )
+        label = GIFT_WIKI_LABEL.get(slug, slug)
+        article = GIFT_WIKI_ARTICLE.get(slug, "?")
+        ax.plot(dates, smooth, linewidth=1.8, color=color, zorder=3)
+        ax.set_title(f"{label} · `{article}`", fontsize=9, loc="left", pad=4)
+        ax.set_ylabel("7d mean", fontsize=8)
+        ax.tick_params(labelsize=7)
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
+        ax.spines[["top", "right"]].set_visible(False)
+        if max(smooth) > min(smooth) * 20:
+            ax.set_yscale("log")
+            ax.set_ylim(max(1, min(smooth) * 0.8), max(smooth) * 1.15)
 
-    ax.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=4, maxticks=8))
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
-    ax.set_ylabel("Daily views (7-day rolling mean)")
-    fig.autofmt_xdate(rotation=0, ha="center")
-    fig.subplots_adjust(bottom=0.22)
+    for j in range(len(items), axes.size):
+        axes_flat[j].axis("off")
     path = OUT_DIR / "live-pageviews-trend.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
