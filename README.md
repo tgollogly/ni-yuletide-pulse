@@ -23,6 +23,10 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 ### Key findings at a glance
 
+<a href="assets/report/christmas-poster.png"><img src="assets/report/christmas-poster.png" width="480" alt="NI Yuletide Pulse Christmas infographic — warehouse scores, not shop sales" /></a>
+
+*Christmas poster (DuckDB warehouse) — [full size](assets/report/christmas-poster.png) (1240×1754). Online interest signals, not retail sales.*
+
 From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshots/20261128T162500/). **Data fetched `2026-11-28T16:25:00Z`; Wikipedia daily series runs through `2026-11-27`.**
 
 - **Top gift overall:** **Board Games** (**71.71** mean `validated_demand_score` across councils), ahead of **Local Experience Voucher** (**71.08**) and **Insulated Thermal Mug** (**70.43**); weakest category mean is **Kids STEM Kit** (**65.03**).
@@ -130,6 +134,7 @@ NIYP_ALLOW_LIVE_FETCH=true ni-yuletide-ingest
 # Optional: refresh README/report charts and hero art
 python scripts/generate_report_charts.py
 python scripts/make_hero.py
+python scripts/make_poster.py
 
 # API + dashboard
 uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8080
