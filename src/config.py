@@ -27,26 +27,27 @@ LEGAL_DISCLAIMER_SHORT: Final[str] = (
     "Third-party trademarks belong to their owners. Software is provided AS IS under MIT."
 )
 
+# Colour-blind-friendly palette (Okabe–Ito inspired, adapted for NI councils)
 LGD_REGISTRY: Final[dict[str, dict[str, str]]] = {
-    "N09000003": {"name": "Belfast", "color": "#0EA5E9", "aliases": ["belfast"]},
+    "N09000003": {"name": "Belfast", "color": "#0072B2", "aliases": ["belfast"]},
     "N09000005": {
         "name": "Derry",
-        "color": "#10B981",
+        "color": "#009E73",
         "aliases": ["derry", "londonderry", "derry/londonderry", "derry-londonderry"],
     },
     "N09000010": {
         "name": "Newry",
-        "color": "#F59E0B",
+        "color": "#E69F00",
         "aliases": ["newry", "newry mourn and down", "newry-mourne-down"],
     },
     "N09000007": {
         "name": "Lisburn",
-        "color": "#6366F1",
+        "color": "#CC79A7",
         "aliases": ["lisburn", "lisburn castlereagh", "lisburn-castlereagh"],
     },
     "N09000002": {
         "name": "Armagh",
-        "color": "#F43F5E",
+        "color": "#D55E00",
         "aliases": ["armagh", "armagh banbridge craigavon"],
     },
 }
@@ -67,7 +68,9 @@ INGEST_ALLOWLIST_HOSTS: Final[frozenset[str]] = frozenset(
         "wikimedia.org",
         "api.wikimedia.org",
         "opendatani.gov.uk",
+        "admin.opendatani.gov.uk",
         "www.nisra.gov.uk",
+        "ws-data.nisra.gov.uk",
         "raw.githubusercontent.com",
     }
 )

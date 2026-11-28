@@ -1,142 +1,106 @@
-# NI Yuletide Pulse — Christmas 2026 results report
+# NI Yuletide Pulse — live results report
 
-**Run date (UTC):** 2026-11-28  
-**Engine version:** 0.1.0  
-**Warehouse:** `data/warehouse.duckdb` (built by this run; not committed — regenerate with `ni-yuletide-ingest`)
+> **Not retail sales data.** These are public **signals** scored into `validated_demand_score` — useful for the portfolio pipeline, not the high street ledger.
 
-## Executive summary
+**Live fetch (UTC):** 2026-11-28T16:20:43Z  
+**Repro snapshot:** `data/raw/snapshots/20261128T162500/`  
+**Engine:** 0.1.0
 
-This report reflects a **real local run** of the ni-yuletide-pulse pipeline: ingest → DuckDB scoring → FastAPI (`/api/v1/gifts/trending`) → dashboard → PDF generation. All figures below are queried from `v_scored_gifts` and `fact_demographics` after that run.
+## Why the earlier run had 0/120 live rows
 
-Across five Northern Ireland council areas and six gift categories, **30** city–gift combinations were scored. **Every row** met the ≥2 independent signal-source rule and is labelled **VALIDATED** with **HIGH** confidence in this run (30/30 rows). The highest single estimate is **Local Experience Voucher in Belfast** at **87.83** `validated_demand_score`.
+The Wikimedia URL used `en.wikipedia.org` in the path segment. The Pageviews API requires **`en.wikipedia`** (no `.org`). That returned **HTTP 404** `invalid route`, so enrichment never ran. Reddit returned **HTTP 403 Blocked** in this environment.
 
-These numbers are **heuristic demand estimates**, not retail sales volumes.
+## Live ingest summary (this run)
 
-## Data sources and run mode
+| Layer | Live rows | Source | HTTP / notes |
+|-------|----------:|--------|----------------|
+| Demographics | **40 / 40** | NISRA PxStat `MYE01T09` JSON-stat | `ws-data.nisra.gov.uk` **200** (1,056,189 bytes), year **2025** |
+| Wikimedia pageviews | **30 / 30** | 6 gift articles × all councils | `wikimedia.org` **200** (59-day series each) |
+| OpenDataNI package | **30 / 30** | `package_show?id=mye01t09` | `admin.opendatani.gov.uk` **200** |
+| Google Trends (`pytrends`) | **10 / 30** | `GB-NIR` keywords | **2 / 6** keywords returned data; others **429** or empty |
+| Reddit r/northernireland | **0 / 30** | public JSON | **403 Blocked** (`www` + `old`) |
+| **Trend signals total** | **60 / 120** live-enriched (latest) | | **60** proxy fallback rows |
+| Scored warehouse | 30 city × gift | DuckDB | |
 
-| Input | Source in this run |
-|-------|-------------------|
-| Demographics | **Bundled cache** `data/raw/demographics_snapshot.json` (40 rows; log: “Loaded demographics from cache”) |
-| Trend signals | `NIYP_ALLOW_LIVE_FETCH=true` — live Reddit / Wikimedia fetch **attempted**; **0** of 120 signal rows carried `live_enriched` |
-| Signal construction | Deterministic open-data proxy values per LGD × gift × source family (see `src/ingestion/trend_signals.py`) |
-| Licence | [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) — **NISRA / OpenDataNI** (see API `attribution`) |
+Per-origin live counts (latest): `wikimedia_pageviews_live` **30**, `opendata_ni_package_live` **30** (Google Trends **429** in this ingest).
 
-### Limits (read before interpreting)
+### Wikimedia articles (last daily views in series)
 
-- **Not POS sales:** `validated_demand_score` blends mean trend signals, demographic cohort fit, and a stability (z-style) term — see `src/warehouse/scoring.sql`.
-- **No personal data:** only aggregated cohort and geography statistics.
-- **Live APIs optional:** when allowlisted hosts are unreachable or blocked, signals remain on the bundled deterministic path — as in this run.
+| Gift | Article | Last views |
+|------|---------|----------:|
+| Craft Gin Gift Set | `Gin` | 942 |
+| Board Games | `Board_game` | 524 |
+| Local Experience Voucher | `Gift_card` | 52 |
+| Kids STEM Kit | `STEM` | 49 |
+| Smart Home Speaker | `Smart_speaker` | 33 |
+| Insulated Thermal Mug | `Vacuum_flask` | (see live series) |
 
-### API verification (same run)
+### Google Trends (GB-NIR)
 
-| Endpoint | Result |
-|----------|--------|
-| `GET /api/v1/gifts/trending` | **200** — 30 items, JSON ~6.8 KiB |
-| `GET /dashboard` | **200** |
-| `POST /api/v1/reports/pdf` | **200** — returns JSON with `path` to generated PDF |
-| `GET /api/v1/reports/pdf/download` | **200** — PDF **120,706** bytes, 2 pages |
+| Keyword | Result |
+|---------|--------|
+| `board games` | index **14** → live (all councils) |
+| `experience voucher` | index **0** → live (flat) |
+| `smart speaker`, `gin gift`, `stem toys`, `travel mug` | **429 / empty** → proxy fallback |
 
-`pytest`: **17 passed**.
+Full HTTP diagnostics: [`fetch_manifest.json`](../data/raw/snapshots/20261128T162500/fetch_manifest.json).
+
+## Key findings (live warehouse, fetched 2026-11-28)
+
+Caveat: scores blend **live** and **proxy** signals; they are **not** audited Christmas sales.
+
+1. **Board Games** leads on average (**71.71** mean across councils).
+2. **Local Experience Voucher** second (**71.08** mean).
+3. **Insulated Thermal Mug** third (**70.43** mean) with Wikipedia article **`Vacuum_flask`** (replacing sparse `Travel_mug` series).
+
+### Scoring note (Board Games vs live pageviews)
+
+High Wikipedia daily views on `Board_game` did not imply a high score under the old `recent_mean / peak` Wikimedia transform (recent average was small relative to a seasonal peak). The warehouse also mixed in per-council **proxy** Reddit values when Reddit returned **403**. Scores are a **blend of four sources plus cohort fit** — not pageviews alone. See `src/ingestion/trend_signals.py` and `scoring.sql`.
 
 ## Charts
 
-Generated by [`scripts/generate_report_charts.py`](../scripts/generate_report_charts.py) from the warehouse produced by this ingest.
+Generated by [`scripts/generate_report_charts.py`](../scripts/generate_report_charts.py) at **280 DPI** (2× export).
 
-### Overall top gift categories (mean score across cities)
+![Top gifts](../assets/report/top-gifts-overall.png)
 
-![Top gifts overall](../assets/report/top-gifts-overall.png)
+![Per council leader](../assets/report/per-city-top-signal.png)
 
-| Gift | Mean score (all cities) |
-|------|-------------------------|
-| Smart Home Speaker | 83.66 |
-| Kids STEM Kit | 83.48 |
-| Board Games | 81.83 |
-| Local Experience Voucher | 76.10 |
-| Insulated Thermal Mug | 73.42 |
-| Craft Gin Gift Set | 68.64 |
+![Score heatmap](../assets/report/score-heatmap.png)
 
-### Leading signal per city (canonical colours)
+![Live Wikipedia trend](../assets/report/live-pageviews-trend.png)
 
-![Per city top signal](../assets/report/per-city-top-signal.png)
+![Live vs proxy rows](../assets/report/live-vs-proxy-signals.png)
 
-| City | Top gift | Score |
-|------|----------|------:|
-| Belfast | Local Experience Voucher | 87.83 |
-| Armagh | Local Experience Voucher | 87.00 |
-| Lisburn | Smart Home Speaker | 86.86 |
-| Derry | Smart Home Speaker | 84.97 |
-| Newry | Local Experience Voucher | 86.18 |
+![Cohort view](../assets/report/cohort-breakdown.png)
 
-### Demographic cohort breakdown
+## Top 12 city × gift scores
 
-Population shares from `fact_demographics`; gift scores averaged by each gift’s `primary_cohort`.
+| Gift | Council | Score | Confidence |
+|------|---------|------:|------------|
+| Smart Home Speaker | Lisburn | 82.85 | HIGH |
+| Smart Home Speaker | Newry | 82.85 | HIGH |
+| Smart Home Speaker | Derry | 82.85 | HIGH |
+| Smart Home Speaker | Belfast | 82.85 | HIGH |
+| Smart Home Speaker | Armagh | 82.85 | HIGH |
+| Insulated Thermal Mug | Lisburn | 75.88 | HIGH |
+| Insulated Thermal Mug | Derry | 75.55 | HIGH |
+| Insulated Thermal Mug | Belfast | 75.22 | HIGH |
+| Insulated Thermal Mug | Armagh | 75.05 | HIGH |
+| Insulated Thermal Mug | Newry | 74.88 | HIGH |
+| Craft Gin Gift Set | Lisburn | 71.75 | HIGH |
+| Craft Gin Gift Set | Derry | 70.69 | HIGH |
 
-![Cohort breakdown](../assets/report/cohort-breakdown.png)
-
-| Gift primary cohort | City×gift rows | Avg `validated_demand_score` |
-|---------------------|---------------:|-----------------------------:|
-| 25-34 | 5 | 83.66 |
-| families | 10 | 82.65 |
-| all_ages | 5 | 76.10 |
-| 45-54 | 5 | 73.42 |
-| 35-44 | 5 | 68.64 |
-
-Mean population share by cohort (all LGDs): 18–24 **8.0%**, 25–34 **10.0%**, 35–44 **12.0%**, 45–54 **14.0%**, 55–64 **16.0%**, 65+ **8.0%**, all_ages **12.0%**, families **10.0%**.
-
-### Validation status split
-
-![Validation status](../assets/report/validation-status-split.png)
-
-| Status | Rows | Avg score |
-|--------|-----:|----------:|
-| VALIDATED | 30 | 77.85 |
-| EMERGING_UNVERIFIED | 0 | — |
-
-## Full ranking table (city × gift)
-
-| Gift | City | Score | Confidence | Status |
-|------|------|------:|------------|--------|
-| Local Experience Voucher | Belfast | 87.83 | HIGH | VALIDATED |
-| Local Experience Voucher | Armagh | 87.00 | HIGH | VALIDATED |
-| Smart Home Speaker | Lisburn | 86.86 | HIGH | VALIDATED |
-| Kids STEM Kit | Lisburn | 86.28 | HIGH | VALIDATED |
-| Local Experience Voucher | Newry | 86.18 | HIGH | VALIDATED |
-| Smart Home Speaker | Derry | 84.97 | HIGH | VALIDATED |
-| Kids STEM Kit | Derry | 84.63 | HIGH | VALIDATED |
-| Board Games | Lisburn | 84.63 | HIGH | VALIDATED |
-| Smart Home Speaker | Belfast | 83.09 | HIGH | VALIDATED |
-| Board Games | Derry | 82.98 | HIGH | VALIDATED |
-| Kids STEM Kit | Belfast | 82.98 | HIGH | VALIDATED |
-| Kids STEM Kit | Armagh | 82.16 | HIGH | VALIDATED |
-| Smart Home Speaker | Armagh | 82.15 | HIGH | VALIDATED |
-| Kids STEM Kit | Newry | 81.34 | HIGH | VALIDATED |
-| Board Games | Belfast | 81.34 | HIGH | VALIDATED |
-| Smart Home Speaker | Newry | 81.21 | HIGH | VALIDATED |
-| Board Games | Armagh | 80.51 | HIGH | VALIDATED |
-| Board Games | Newry | 79.69 | HIGH | VALIDATED |
-| Insulated Thermal Mug | Lisburn | 76.62 | HIGH | VALIDATED |
-| Insulated Thermal Mug | Derry | 74.74 | HIGH | VALIDATED |
-| Insulated Thermal Mug | Belfast | 72.86 | HIGH | VALIDATED |
-| Insulated Thermal Mug | Armagh | 71.91 | HIGH | VALIDATED |
-| Craft Gin Gift Set | Lisburn | 71.44 | HIGH | VALIDATED |
-| Insulated Thermal Mug | Newry | 70.97 | HIGH | VALIDATED |
-| Craft Gin Gift Set | Derry | 69.79 | HIGH | VALIDATED |
-| Craft Gin Gift Set | Belfast | 68.14 | HIGH | VALIDATED |
-| Craft Gin Gift Set | Armagh | 67.32 | HIGH | VALIDATED |
-| Local Experience Voucher | Derry | 66.77 | HIGH | VALIDATED |
-| Craft Gin Gift Set | Newry | 66.49 | HIGH | VALIDATED |
-| Local Experience Voucher | Lisburn | 52.74 | HIGH | VALIDATED |
-
-## How to reproduce this report
+## Reproduce
 
 ```bash
 pip install -e ".[dev]"
-NIYP_ALLOW_LIVE_FETCH=true ni-yuletide-ingest   # or false for fully offline signals
+NIYP_ALLOW_LIVE_FETCH=true ni-yuletide-ingest
 python scripts/generate_report_charts.py
+python scripts/make_hero.py
 ```
 
-Regenerate charts after ingest so PNGs match your warehouse. Scores may shift if live enrichment succeeds.
+To replay without network: use `data/raw/snapshots/20261128T162043/` and set `NIYP_ALLOW_LIVE_FETCH=false`.
 
 ## Attribution
 
-Contains public sector information licensed under the **Open Government Licence v3.0**. **Source: NISRA / OpenDataNI.** See [LEGAL_DISCLAIMER.md](../LEGAL_DISCLAIMER.md).
+Contains public sector information licensed under the **Open Government Licence v3.0**. **Source: NISRA / OpenDataNI.** Wikimedia data via the [Pageviews API](https://wikimedia.org/api/rest_v1/). See [LEGAL_DISCLAIMER.md](../LEGAL_DISCLAIMER.md).

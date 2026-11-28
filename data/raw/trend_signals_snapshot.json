@@ -3,840 +3,1080 @@
     "lgd_code": "N09000003",
     "gift_slug": "smart-home-speaker",
     "source_key": "google_trends",
-    "signal_value": 1.31,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "google_trends_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "smart-home-speaker",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.83,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4714,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "smart-home-speaker",
     "source_key": "reddit_ukni",
-    "signal_value": 1.02,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "smart-home-speaker",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.71,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "board-games",
     "source_key": "google_trends",
     "signal_value": 0.87,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "board-games",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.36,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.7934,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "board-games",
     "source_key": "reddit_ukni",
-    "signal_value": 0.58,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "board-games",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.24,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "craft-gin-set",
     "source_key": "google_trends",
     "signal_value": 0.71,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "craft-gin-set",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.2,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.8442,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "craft-gin-set",
     "source_key": "reddit_ukni",
-    "signal_value": 0.42,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "craft-gin-set",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.08,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "experience-voucher",
     "source_key": "google_trends",
     "signal_value": 0.94,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "experience-voucher",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.43,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.5117,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "experience-voucher",
     "source_key": "reddit_ukni",
-    "signal_value": 0.65,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "experience-voucher",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.31,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "kids-stem-kit",
     "source_key": "google_trends",
     "signal_value": 0.89,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "kids-stem-kit",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.38,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4877,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "kids-stem-kit",
     "source_key": "reddit_ukni",
-    "signal_value": 0.6,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "kids-stem-kit",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.26,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "thermal-mug",
     "source_key": "google_trends",
-    "signal_value": 1.2,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 1.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "thermal-mug",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.72,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.6378,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "thermal-mug",
     "source_key": "reddit_ukni",
-    "signal_value": 0.91,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000003",
     "gift_slug": "thermal-mug",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.6,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "smart-home-speaker",
     "source_key": "google_trends",
-    "signal_value": 1.33,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "google_trends_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "smart-home-speaker",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.85,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4714,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "smart-home-speaker",
     "source_key": "reddit_ukni",
-    "signal_value": 1.04,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "smart-home-speaker",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.73,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "board-games",
     "source_key": "google_trends",
     "signal_value": 0.89,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "board-games",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.38,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.7934,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "board-games",
     "source_key": "reddit_ukni",
-    "signal_value": 0.6,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "board-games",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.26,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "craft-gin-set",
     "source_key": "google_trends",
     "signal_value": 0.73,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "craft-gin-set",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.22,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.8442,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "craft-gin-set",
     "source_key": "reddit_ukni",
-    "signal_value": 0.44,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "craft-gin-set",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.1,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "experience-voucher",
     "source_key": "google_trends",
     "signal_value": 0.96,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "experience-voucher",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.45,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.5117,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "experience-voucher",
     "source_key": "reddit_ukni",
-    "signal_value": 0.67,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "experience-voucher",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.36,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "kids-stem-kit",
     "source_key": "google_trends",
     "signal_value": 0.91,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "kids-stem-kit",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.4,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4877,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "kids-stem-kit",
     "source_key": "reddit_ukni",
-    "signal_value": 0.62,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "kids-stem-kit",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.28,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000005",
     "gift_slug": "thermal-mug",
     "source_key": "google_trends",
-    "signal_value": 1.22,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000005",
-    "gift_slug": "thermal-mug",
-    "source_key": "wikimedia_pageviews",
-    "signal_value": 0.74,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000005",
-    "gift_slug": "thermal-mug",
-    "source_key": "reddit_ukni",
-    "signal_value": 0.93,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000005",
-    "gift_slug": "thermal-mug",
-    "source_key": "discoverni_opendata",
-    "signal_value": 0.62,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000010",
-    "gift_slug": "smart-home-speaker",
-    "source_key": "google_trends",
-    "signal_value": 1.29,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000010",
-    "gift_slug": "smart-home-speaker",
-    "source_key": "wikimedia_pageviews",
-    "signal_value": 0.81,
-    "captured_at": "2026-11-28T15:58:19Z"
-  },
-  {
-    "lgd_code": "N09000010",
-    "gift_slug": "smart-home-speaker",
-    "source_key": "reddit_ukni",
     "signal_value": 1.0,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "gift_slug": "thermal-mug",
+    "source_key": "wikimedia_pageviews",
+    "signal_value": 0.6378,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
+  },
+  {
+    "lgd_code": "N09000005",
+    "gift_slug": "thermal-mug",
+    "source_key": "reddit_ukni",
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
+  },
+  {
+    "lgd_code": "N09000005",
+    "gift_slug": "thermal-mug",
+    "source_key": "discoverni_opendata",
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
+  },
+  {
+    "lgd_code": "N09000010",
+    "gift_slug": "smart-home-speaker",
+    "source_key": "google_trends",
+    "signal_value": 0.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "google_trends_live"
+  },
+  {
+    "lgd_code": "N09000010",
+    "gift_slug": "smart-home-speaker",
+    "source_key": "wikimedia_pageviews",
+    "signal_value": 0.4714,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
+  },
+  {
+    "lgd_code": "N09000010",
+    "gift_slug": "smart-home-speaker",
+    "source_key": "reddit_ukni",
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "smart-home-speaker",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.69,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "board-games",
     "source_key": "google_trends",
     "signal_value": 0.85,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "board-games",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.34,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.7934,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "board-games",
     "source_key": "reddit_ukni",
-    "signal_value": 0.56,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "board-games",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.22,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "craft-gin-set",
     "source_key": "google_trends",
     "signal_value": 0.69,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "craft-gin-set",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.18,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.8442,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "craft-gin-set",
     "source_key": "reddit_ukni",
     "signal_value": 0.4,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "craft-gin-set",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.06,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "experience-voucher",
     "source_key": "google_trends",
     "signal_value": 0.92,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "experience-voucher",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.41,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.5117,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "experience-voucher",
     "source_key": "reddit_ukni",
-    "signal_value": 0.63,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "experience-voucher",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.29,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "kids-stem-kit",
     "source_key": "google_trends",
     "signal_value": 0.87,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "kids-stem-kit",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.36,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4877,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "kids-stem-kit",
     "source_key": "reddit_ukni",
-    "signal_value": 0.58,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "kids-stem-kit",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.24,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "thermal-mug",
     "source_key": "google_trends",
-    "signal_value": 1.18,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 1.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "thermal-mug",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.7,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.6378,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "thermal-mug",
     "source_key": "reddit_ukni",
-    "signal_value": 0.89,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000010",
     "gift_slug": "thermal-mug",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.58,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "smart-home-speaker",
     "source_key": "google_trends",
-    "signal_value": 1.35,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "google_trends_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "smart-home-speaker",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.87,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4714,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "smart-home-speaker",
     "source_key": "reddit_ukni",
-    "signal_value": 1.06,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "smart-home-speaker",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.75,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "board-games",
     "source_key": "google_trends",
     "signal_value": 0.91,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "board-games",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.4,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.7934,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "board-games",
     "source_key": "reddit_ukni",
-    "signal_value": 0.62,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "board-games",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.28,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "craft-gin-set",
     "source_key": "google_trends",
     "signal_value": 0.75,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "craft-gin-set",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.24,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.8442,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "craft-gin-set",
     "source_key": "reddit_ukni",
-    "signal_value": 0.46,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "craft-gin-set",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.12,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "experience-voucher",
     "source_key": "google_trends",
     "signal_value": 0.98,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "experience-voucher",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.5,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.5117,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "experience-voucher",
     "source_key": "reddit_ukni",
-    "signal_value": 0.69,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "experience-voucher",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.38,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "kids-stem-kit",
     "source_key": "google_trends",
     "signal_value": 0.93,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "kids-stem-kit",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.42,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4877,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "kids-stem-kit",
     "source_key": "reddit_ukni",
-    "signal_value": 0.64,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "kids-stem-kit",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.3,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "thermal-mug",
     "source_key": "google_trends",
-    "signal_value": 1.24,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 1.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "thermal-mug",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.76,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.6378,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "thermal-mug",
     "source_key": "reddit_ukni",
-    "signal_value": 0.95,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000007",
     "gift_slug": "thermal-mug",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.64,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "smart-home-speaker",
     "source_key": "google_trends",
-    "signal_value": 1.3,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "google_trends_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "smart-home-speaker",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.82,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4714,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "smart-home-speaker",
     "source_key": "reddit_ukni",
-    "signal_value": 1.01,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "smart-home-speaker",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.7,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "board-games",
     "source_key": "google_trends",
     "signal_value": 0.86,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "board-games",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.35,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.7934,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "board-games",
     "source_key": "reddit_ukni",
-    "signal_value": 0.57,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "board-games",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.23,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "craft-gin-set",
     "source_key": "google_trends",
     "signal_value": 0.7,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "craft-gin-set",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.19,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.8442,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "craft-gin-set",
     "source_key": "reddit_ukni",
-    "signal_value": 0.41,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "craft-gin-set",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.07,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "experience-voucher",
     "source_key": "google_trends",
     "signal_value": 0.93,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "experience-voucher",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.42,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.5117,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "experience-voucher",
     "source_key": "reddit_ukni",
-    "signal_value": 0.64,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "experience-voucher",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.3,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "kids-stem-kit",
     "source_key": "google_trends",
     "signal_value": 0.88,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "kids-stem-kit",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 1.37,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4877,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "kids-stem-kit",
     "source_key": "reddit_ukni",
-    "signal_value": 0.59,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "kids-stem-kit",
     "source_key": "discoverni_opendata",
-    "signal_value": 1.25,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "thermal-mug",
     "source_key": "google_trends",
-    "signal_value": 1.19,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 1.0,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "thermal-mug",
     "source_key": "wikimedia_pageviews",
-    "signal_value": 0.71,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.6378,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "wikimedia_pageviews_live"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "thermal-mug",
     "source_key": "reddit_ukni",
-    "signal_value": 0.9,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": false,
+    "signal_origin": "proxy_fallback_reddit_blocked"
   },
   {
     "lgd_code": "N09000002",
     "gift_slug": "thermal-mug",
     "source_key": "discoverni_opendata",
-    "signal_value": 0.59,
-    "captured_at": "2026-11-28T15:58:19Z"
+    "signal_value": 0.4,
+    "captured_at": "2026-11-28T16:26:03Z",
+    "live_enriched": true,
+    "signal_origin": "opendata_ni_package_live"
   }
 ]

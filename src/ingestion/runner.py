@@ -29,14 +29,30 @@ def _city_table() -> Table:
 
 def run_ingestion(*, skip_warehouse: bool = False) -> dict[str, int]:
     """Run full ingest pipeline."""
+    from pathlib import Path
+    import json
+
+    from src.config import RAW_DIR
+
     console.print(_city_table())
     console.print("[bold cyan]Fetching demographics…[/]")
-    demo = load_demographics()
-    console.print(f"[green]✓[/] {len(demo)} demographic rows")
+    demo = load_demographics(use_cache=False)
+    demo_live = sum(1 for r in demo if r.get("live_enriched"))
+    console.print(f"[green]✓[/] {len(demo)} demographic rows ({demo_live} live)")
 
     console.print("[bold cyan]Collecting trend signals…[/]")
     signals = collect_trend_signals()
-    console.print(f"[green]✓[/] {len(signals)} signal rows")
+    sig_live = sum(1 for r in signals if r.get("live_enriched"))
+    console.print(f"[green]✓[/] {len(signals)} signal rows ({sig_live} live-enriched)")
+    latest = RAW_DIR / "latest_snapshot.txt"
+    if latest.is_file():
+        console.print(f"[dim]Snapshot:[/] data/raw/{latest.read_text(encoding='utf-8').strip()}")
+    manifest_globs = sorted((RAW_DIR / "snapshots").glob("*/fetch_manifest.json"))
+    if manifest_globs:
+        manifest = json.loads(manifest_globs[-1].read_text(encoding="utf-8"))
+        by_host = manifest.get("fetch_diagnostics") or {}
+        if by_host:
+            console.print("[dim]HTTP hosts:[/]" + ", ".join(f"{h}={d.get('last_status')}" for h, d in by_host.items()))
 
     counts = {"demographics": len(demo), "signals": len(signals)}
     if not skip_warehouse:
