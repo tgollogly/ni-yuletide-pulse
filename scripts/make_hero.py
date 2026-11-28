@@ -13,6 +13,7 @@ REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "assets" / "hero-ni-yuletide-pulse.png"
 
 NAVY = (8, 18, 40)
+WHITE = (255, 255, 255)
 CITIES = [
     ("Belfast", "#0EA5E9"),
     ("Derry", "#10B981"),
@@ -47,6 +48,21 @@ def _string_lights(draw: ImageDraw.ImageDraw, y: int, w: int, rng: random.Random
         draw.ellipse((bx - 3, by - 6, bx + 3, by + 2), fill=(255, 255, 255, 80))
 
 
+def _draw_simple_tree(draw: ImageDraw.ImageDraw, cx: int, base_y: int) -> None:
+    """Minimal stylised tree (portfolio-safe, not clipart)."""
+    draw.polygon([(cx, base_y - 52), (cx - 22, base_y - 18), (cx + 22, base_y - 18)], fill=(22, 101, 52))
+    draw.polygon([(cx, base_y - 38), (cx - 18, base_y - 10), (cx + 18, base_y - 10)], fill=(34, 139, 70))
+    draw.rectangle((cx - 6, base_y - 10, cx + 6, base_y + 4), fill=(120, 83, 48))
+    draw.ellipse((cx - 2, base_y - 48, cx + 2, base_y - 44), fill=(250, 204, 21))
+
+
+def _draw_holly(draw: ImageDraw.ImageDraw, x: int, y: int) -> None:
+    draw.ellipse((x, y, x + 10, y + 10), fill=(22, 101, 52))
+    draw.ellipse((x + 12, y + 2, x + 22, y + 12), fill=(22, 101, 52))
+    draw.ellipse((x + 6, y - 6, x + 14, y + 2), fill=(220, 38, 38))
+    draw.ellipse((x + 16, y - 4, x + 22, y + 2), fill=(220, 38, 38))
+
+
 def _gradient_sky(img: Image.Image) -> None:
     w, h = img.size
     px = img.load()
@@ -74,6 +90,22 @@ def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.I
     return ImageFont.load_default()
 
 
+def _centered_text(
+    draw: ImageDraw.ImageDraw,
+    box: tuple[int, int, int, int],
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fill: tuple[int, ...],
+) -> None:
+    x0, y0, x1, y1 = box
+    tw = draw.textlength(text, font=font)
+    ascent, descent = font.getmetrics() if hasattr(font, "getmetrics") else (12, 4)
+    th = ascent + descent
+    tx = x0 + (x1 - x0 - tw) / 2
+    ty = y0 + (y1 - y0 - th) / 2
+    draw.text((tx, ty), text, font=font, fill=fill)
+
+
 def main() -> None:
     w, h = 1600, 500
     rng = random.Random(2026)
@@ -82,35 +114,44 @@ def main() -> None:
     draw = ImageDraw.Draw(img)
     _string_lights(draw, 36, w, rng)
 
+    _draw_simple_tree(draw, 80, h - 72)
+    _draw_simple_tree(draw, w - 80, h - 72)
+    _draw_holly(draw, w // 2 - 140, 300)
+    _draw_holly(draw, w // 2 + 118, 300)
+
+    box_w, box_h = 128, 52
+    city_font = _font(20, bold=True)
+    start_x = 120
+    gap = (w - 2 * start_x - 5 * box_w) // 4
     for i, (name, hex_col) in enumerate(CITIES):
-        cx = 180 + i * 290
-        cy = h - 95
+        x0 = start_x + i * (box_w + gap)
+        y0 = h - 115
         col = _hex_rgb(hex_col)
-        draw.rounded_rectangle((cx - 8, cy - 55, cx + 118, cy + 8), radius=12, fill=(*col, 90))
-        draw.text((cx, cy - 42), name, font=_font(22, bold=True), fill=col)
+        draw.rounded_rectangle((x0, y0, x0 + box_w, y0 + box_h), radius=14, fill=col, outline=(255, 255, 255, 90), width=2)
+        _centered_text(draw, (x0, y0, x0 + box_w, y0 + box_h), name, city_font, WHITE)
 
     title = "NI Yuletide Pulse"
     subtitle = "Christmas gift trend signals · five NI council areas"
     title_font = _font(64, bold=True)
     sub_font = _font(26, bold=False)
     tw = draw.textlength(title, font=title_font)
-    draw.text(((w - tw) / 2, 130), title, font=title_font, fill=(248, 250, 252))
+    draw.text(((w - tw) / 2, 118), title, font=title_font, fill=(248, 250, 252))
     sw = draw.textlength(subtitle, font=sub_font)
-    draw.text(((w - sw) / 2, 215), subtitle, font=sub_font, fill=(148, 163, 184))
+    draw.text(((w - sw) / 2, 200), subtitle, font=sub_font, fill=(148, 163, 184))
 
     flake_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     flake_draw = ImageDraw.Draw(flake_layer)
     _snowflakes(flake_draw, w, h, rng)
     img = Image.alpha_composite(img, flake_layer)
 
-    star_y = 88
-    for sx in range(120, w, 200):
-        draw = ImageDraw.Draw(img)
-        for angle in range(0, 360, 72):
-            rad = math.radians(angle)
-            x2 = sx + int(10 * math.cos(rad))
-            y2 = star_y + int(10 * math.sin(rad))
-            draw.line((sx, star_y, x2, y2), fill=(255, 255, 255, 60), width=1)
+    draw = ImageDraw.Draw(img)
+    star_cx, star_cy = w // 2, 82
+    for angle in range(0, 360, 72):
+        rad = math.radians(angle)
+        x2 = star_cx + int(14 * math.cos(rad))
+        y2 = star_cy + int(14 * math.sin(rad))
+        draw.line((star_cx, star_cy, x2, y2), fill=(255, 215, 120), width=2)
+    draw.ellipse((star_cx - 4, star_cy - 4, star_cx + 4, star_cy + 4), fill=(255, 248, 220))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(OUT, format="PNG", optimize=True)

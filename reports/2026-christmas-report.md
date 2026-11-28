@@ -1,4 +1,6 @@
-# NI Yuletide Pulse — Christmas 2026 results report
+# NI Yuletide Pulse — demo results report (bundled / proxy data)
+
+> **Not real Christmas 2026 trend intelligence:** this document records a reproducible **demo pipeline run** (bundled demographics + deterministic proxy signals; **0** live-enriched rows). Scores illustrate the engine, not the high street.
 
 **Run date (UTC):** 2026-11-28  
 **Engine version:** 0.1.0  
@@ -8,7 +10,7 @@
 
 This report reflects a **real local run** of the ni-yuletide-pulse pipeline: ingest → DuckDB scoring → FastAPI (`/api/v1/gifts/trending`) → dashboard → PDF generation. All figures below are queried from `v_scored_gifts` and `fact_demographics` after that run.
 
-Across five Northern Ireland council areas and six gift categories, **30** city–gift combinations were scored. **Every row** met the ≥2 independent signal-source rule and is labelled **VALIDATED** with **HIGH** confidence in this run (30/30 rows). The highest single estimate is **Local Experience Voucher in Belfast** at **87.83** `validated_demand_score`.
+Across five Northern Ireland council areas and six gift categories, **30** city–gift combinations were scored. **Every row** met the ≥2 proxy source-key rule and is labelled **VALIDATED** with **HIGH** confidence in this run (30/30 rows) — expected when four proxy families are always written per row. The highest single **demo** score is **Local Experience Voucher in Belfast** at **87.83** `validated_demand_score`.
 
 These numbers are **heuristic demand estimates**, not retail sales volumes.
 
@@ -91,6 +93,19 @@ Mean population share by cohort (all LGDs): 18–24 **8.0%**, 25–34 **10.0%**,
 |--------|-----:|----------:|
 | VALIDATED | 30 | 77.85 |
 | EMERGING_UNVERIFIED | 0 | — |
+
+`VALIDATED` here means “≥2 source families present in the warehouse,” not independent confirmation of demand.
+
+## Lisburn: Local Experience Voucher at 52.74 (not a scoring bug)
+
+For the **same gift** (`experience-voucher`), Lisburn scores **52.74** while Belfast is **87.83**. Lisburn still “wins” locally on **Smart Home Speaker** (**86.86**); the low value is **not** the city leader.
+
+| City | Mean proxy signal | `discoverni_opendata` proxy | `validated_demand_score` |
+|------|------------------:|----------------------------:|-------------------------:|
+| Belfast | 1.0825 | 1.31 | 87.83 |
+| Lisburn | 0.6375 | 0.38 | 52.74 |
+
+**Cause:** proxy intensities are **deterministic hashes** of `lgd_code + gift_slug + source_key` (`_synthetic_signal` in `src/ingestion/trend_signals.py`). Lisburn’s hash yields a much lower `discoverni_opendata` value for this slug, pulling down the city mean. The score formula in `scoring.sql` then applies `mean_signal × 50 + cohort_fit × 30 + (z_component + 1) × 10` — cohort fit is identical (**0.16**) across cities for this gift, so the gap is almost entirely from proxy means. This is intentional demo variation, not a warehouse defect; `tests/test_warehouse_and_scoring.py` asserts the Lisburn/Belfast ordering for this slug.
 
 ## Full ranking table (city × gift)
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import sys
+import textwrap
 from pathlib import Path
 
 import duckdb
@@ -24,6 +25,10 @@ def _connect() -> duckdb.DuckDBPyConnection:
     return duckdb.connect(str(WAREHOUSE))
 
 
+def _wrap_label(label: str, width: int = 18) -> str:
+    return "\n".join(textwrap.wrap(label, width=width)) if len(label) > width else label
+
+
 def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
     df = con.execute(
         """
@@ -33,11 +38,13 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
         ORDER BY avg_score DESC
         """
     ).fetchdf()
-    fig, ax = plt.subplots(figsize=(10, 5))
-    ax.barh(df["gift_label"][::-1], df["avg_score"][::-1], color="#0EA5E9")
+    fig, ax = plt.subplots(figsize=(10, 5.5))
+    bars = ax.barh(df["gift_label"][::-1], df["avg_score"][::-1], color="#0EA5E9")
+    for bar, val in zip(bars, df["avg_score"][::-1], strict=True):
+        ax.text(val + 0.3, bar.get_y() + bar.get_height() / 2, f"{val:.2f}", va="center", fontsize=9)
     ax.set_xlabel("Average validated_demand_score (all cities)")
-    ax.set_title("Top gift categories — NI overall (2026 run)")
-    ax.set_xlim(0, 100)
+    ax.set_title("Demo run — mean gift scores (bundled/proxy data)")
+    ax.set_xlim(0, max(df["avg_score"].max() + 8, 90))
     fig.tight_layout()
     path = OUT_DIR / "top-gifts-overall.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")
@@ -54,21 +61,35 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
         ORDER BY city_name
         """
     ).fetchdf()
-    fig, ax = plt.subplots(figsize=(10, 5))
-    colors = df["color_hex"].tolist()
-    ax.bar(df["city_name"], df["validated_demand_score"], color=colors)
-    for i, row in df.iterrows():
+    scores = df["validated_demand_score"].tolist()
+    y_min = max(0, min(scores) - 8)
+    y_max = max(scores) + 6
+
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    x_pos = range(len(df))
+    bars = ax.bar(x_pos, df["validated_demand_score"], color=df["color_hex"].tolist())
+    ax.set_xticks(list(x_pos))
+    xlabels = [
+        f"{row.city_name}\n{_wrap_label(row.gift_label, width=20)}"
+        for row in df.itertuples()
+    ]
+    ax.set_xticklabels(xlabels, fontsize=9, ha="center")
+    ax.set_ylabel("validated_demand_score")
+    ax.set_ylim(y_min, y_max)
+    ax.set_title(
+        "Demo run — top gift per council area\n"
+        f"(y-axis zoomed: {y_min:.0f}–{y_max:.0f} to show spread; not fixed 0–100)"
+    )
+    for bar, row in zip(bars, df.itertuples(), strict=True):
         ax.text(
-            i,
-            row["validated_demand_score"] + 0.8,
-            row["gift_label"].split()[0],
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + (y_max - y_min) * 0.015,
+            f"{row.validated_demand_score:.2f}",
             ha="center",
-            fontsize=8,
-            rotation=0,
+            va="bottom",
+            fontsize=10,
+            fontweight="bold",
         )
-    ax.set_ylabel("Top validated_demand_score per city")
-    ax.set_title("Leading gift signal by council area (canonical colours)")
-    ax.set_ylim(0, 100)
     fig.tight_layout()
     path = OUT_DIR / "per-city-top-signal.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")
@@ -96,7 +117,7 @@ def chart_cohort(con: duckdb.DuckDBPyConnection) -> Path:
         """
     ).fetchdf()
     merged = demo.merge(scores, on="cohort", how="outer").fillna(0)
-    fig, ax1 = plt.subplots(figsize=(10, 5))
+    fig, ax1 = plt.subplots(figsize=(11, 5.5))
     x = range(len(merged))
     ax1.bar([i - 0.2 for i in x], merged["avg_population_share_pct"], width=0.4, label="Pop. share %", color="#6366F1")
     ax2 = ax1.twinx()
@@ -109,10 +130,11 @@ def chart_cohort(con: duckdb.DuckDBPyConnection) -> Path:
         alpha=0.85,
     )
     ax1.set_xticks(list(x))
-    ax1.set_xticklabels(merged["cohort"], rotation=35, ha="right")
+    ax1.set_xticklabels(merged["cohort"], rotation=35, ha="right", fontsize=10)
     ax1.set_ylabel("Mean population share (%)")
     ax2.set_ylabel("Mean validated_demand_score")
-    ax1.set_title("Demographic cohorts: population mix vs gift demand scores")
+    ax2.set_ylim(0, max(merged["avg_gift_score"].max() + 10, 95))
+    ax1.set_title("Demo run — cohort mix (demographics) vs mean proxy scores")
     fig.tight_layout()
     path = OUT_DIR / "cohort-breakdown.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")
@@ -129,16 +151,19 @@ def chart_validation_split(con: duckdb.DuckDBPyConnection) -> Path:
         """
     ).fetchdf()
     colors = {"VALIDATED": "#16A34A", "EMERGING_UNVERIFIED": "#D97706"}
-    fig, ax = plt.subplots(figsize=(6, 5))
+    fig, ax = plt.subplots(figsize=(6.5, 5.5))
     pie_colors = [colors.get(s, "#64748B") for s in df["validation_status"]]
     ax.pie(
         df["n"],
         labels=df["validation_status"],
-        autopct=lambda pct: f"{pct:.0f}%\n({int(pct / 100 * df['n'].sum())} rows)",
+        autopct=lambda pct: f"{pct:.0f}%\n({int(round(pct / 100 * df['n'].sum()))} rows)",
         colors=pie_colors,
         startangle=90,
     )
-    ax.set_title("Validation status split (city × gift rows)")
+    ax.set_title(
+        "Demo run — validation status\n"
+        "(all rows VALIDATED because each has ≥2 proxy sources; not live-market proof)"
+    )
     fig.tight_layout()
     path = OUT_DIR / "validation-status-split.png"
     fig.savefig(path, dpi=140, bbox_inches="tight")

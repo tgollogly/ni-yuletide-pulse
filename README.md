@@ -12,15 +12,17 @@ Spec-driven research engine for **Christmas gift trend signals** across five Nor
 
 NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies, stores them in a local **DuckDB** warehouse, applies a documented scoring model to produce a `validated_demand_score` per gift and city, and serves results through a **REST API**, **HTML dashboard**, and **PDF report**. It is a portfolio-grade demonstration of **spec-driven development (SDD)**: requirements, architecture, and tasks live under `specs/` and are reflected in tests and compliance docs. Scores are **statistical estimates** for research and visualization—not audited retail sales data.
 
-## Key findings for Christmas 2026
+## Example results (demo run on bundled/proxy data)
 
-Full methodology, data provenance, and API verification notes are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** (figures from a real ingest run on 2026-11-28).
+> **These figures are not real Christmas 2026 retail trends** — they come from a reproducible demo ingest using bundled demographics and deterministic proxy signals (no live-enriched rows in the documented run).
 
-From that run (bundled demographics cache; live fetch enabled but no live-enriched signal rows):
+Full methodology, provenance, and API verification are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** (pipeline run on 2026-11-28).
+
+From that demo run (bundled demographics cache; live fetch attempted but **0** `live_enriched` signal rows):
 
 1. **Smart Home Speaker** leads on average across all cities (**83.66** mean score), followed by **Kids STEM Kit** (**83.48**) and **Board Games** (**81.83**).
 2. **Local Experience Voucher** tops **Belfast** (**87.83**), **Armagh** (**87.00**), and **Newry** (**86.18**); **Lisburn** and **Derry** peak on **Smart Home Speaker** (**86.86** / **84.97**).
-3. All **30** city–gift rows were **VALIDATED** (≥2 signal sources) with **HIGH** confidence in this run.
+3. All **30** city–gift rows were **VALIDATED** (≥2 proxy source keys per row) with **HIGH** confidence — a rule check on synthetic data, not proof of market demand.
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)
 
@@ -117,6 +119,12 @@ Aggregated demographic statistics attributed to **NISRA / OpenDataNI** (OGL v3.0
 
 **How do scores work?**  
 `validated_demand_score` (0–100) combines mean signal strength, demographic cohort fit, and a stability term. Gifts need signals from **at least two** source families to be `VALIDATED`. See `src/warehouse/scoring.sql`.
+
+**Why were 30/30 rows `VALIDATED` in the demo?**  
+Each city×gift row includes four deterministic proxy sources (`google_trends`, `wikimedia_pageviews`, `reddit_ukni`, `discoverni_opendata`), so the ≥2-source rule always passes. **`VALIDATED` means “enough source families present,” not “confirmed by live market data.”**
+
+**Why didn’t live enrichment apply?**  
+With `NIYP_ALLOW_LIVE_FETCH=true`, Reddit and Wikimedia are still best-effort. If HTTP fails, is blocked, or returns unusable JSON in a given environment, ingest falls back to hashed proxy values in `trend_signals.py` (no `live_enriched` flag). The portfolio run documented in the report had **0** live-enriched rows.
 
 **Is this real sales data?**  
 **No.** It is explicit in API responses and [LEGAL_DISCLAIMER.md](LEGAL_DISCLAIMER.md): heuristic estimates, not POS or financial advice.

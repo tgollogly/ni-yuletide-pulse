@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from src.config import LGD_REGISTRY, resolve_lgd, settings
-from src.warehouse.engine import build_warehouse, query_trending
+from src.warehouse.engine import build_warehouse, query_scored_gift, query_trending
 
 
 @pytest.fixture(scope="module")
@@ -42,3 +42,13 @@ def test_validated_rule_req006(warehouse):
 
 def test_scored_rows_present(warehouse):
   assert warehouse["scored_rows"] >= 5
+
+
+def test_experience_voucher_lisburn_proxy_spread_not_scoring_bug(warehouse):
+  """Document deterministic proxy spread: Lisburn scores lower for this slug (not a formula bug)."""
+  by_city = {r["city_name"]: r for r in query_scored_gift("experience-voucher")}
+  lisburn = float(by_city["Lisburn"]["validated_demand_score"])
+  belfast = float(by_city["Belfast"]["validated_demand_score"])
+  assert lisburn < belfast
+  assert abs(lisburn - 52.74) < 0.01
+  assert abs(belfast - 87.83) < 0.01
