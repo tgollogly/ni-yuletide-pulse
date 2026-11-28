@@ -12,21 +12,32 @@ Spec-driven research engine for **Christmas gift trend signals** across five Nor
 
 NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies, stores them in a local **DuckDB** warehouse, applies a documented scoring model to produce a `validated_demand_score` per gift and city, and serves results through a **REST API**, **HTML dashboard**, and **PDF report**. It is a portfolio-grade demonstration of **spec-driven development (SDD)**: requirements, architecture, and tasks live under `specs/` and are reflected in tests and compliance docs. Scores are **statistical estimates** for research and visualization—not audited retail sales data.
 
-## Key findings for Christmas 2026
+## Live results (fetched 2026-11-28)
 
-Full methodology, data provenance, and API verification notes are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** (figures from a real ingest run on 2026-11-28).
+> Public **signals**, not retail POS data. Full provenance, HTTP codes, and failures are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** and [`data/raw/snapshots/20261128T162043/fetch_manifest.json`](data/raw/snapshots/20261128T162043/fetch_manifest.json).
 
-From that run (bundled demographics cache; live fetch enabled but no live-enriched signal rows):
+**Live row counts (120 signal rows total):**
 
-1. **Smart Home Speaker** leads on average across all cities (**83.66** mean score), followed by **Kids STEM Kit** (**83.48**) and **Board Games** (**81.83**).
-2. **Local Experience Voucher** tops **Belfast** (**87.83**), **Armagh** (**87.00**), and **Newry** (**86.18**); **Lisburn** and **Derry** peak on **Smart Home Speaker** (**86.86** / **84.97**).
-3. All **30** city–gift rows were **VALIDATED** (≥2 signal sources) with **HIGH** confidence in this run.
+| Source | Live rows | Status |
+|--------|----------:|--------|
+| NISRA PxStat demographics | 40 / 40 | `ws-data.nisra.gov.uk` 200 |
+| Wikimedia Pageviews (6 articles) | 30 / 30 | Fixed API path `en.wikipedia` (was `en.wikipedia.org` → 404) |
+| OpenDataNI package metadata | 30 / 30 | `admin.opendatani.gov.uk` 200 |
+| Google Trends (`pytrends`, GB-NIR) | 10 / 30 | 2/6 keywords OK; rest 429/empty |
+| Reddit public JSON | 0 / 30 | 403 Blocked |
+| **Total live-enriched signals** | **70 / 120** | 50 proxy fallback rows |
+
+From the live warehouse run:
+
+1. **Smart Home Speaker** leads (**82.85** mean score across councils).
+2. **Insulated Thermal Mug** is second (**75.32** mean).
+3. All **30** scored rows remain **VALIDATED** (≥2 source keys present); **HIGH** confidence — rule satisfaction, not market proof.
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)
 
 ![Per-city leading signal](assets/report/per-city-top-signal.png)
 
-![Validation split](assets/report/validation-status-split.png)
+![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
 
 ## How it works
 
@@ -99,11 +110,11 @@ pytest
 
 | City | LGD | Colour |
 |------|-----|--------|
-| Belfast | `N09000003` | `#0EA5E9` |
-| Derry | `N09000005` | `#10B981` |
-| Newry | `N09000010` | `#F59E0B` |
-| Lisburn | `N09000007` | `#6366F1` |
-| Armagh | `N09000002` | `#F43F5E` |
+| Belfast | `N09000003` | `#0072B2` |
+| Derry | `N09000005` | `#009E73` |
+| Newry | `N09000010` | `#E69F00` |
+| Lisburn | `N09000007` | `#CC79A7` |
+| Armagh | `N09000002` | `#D55E00` |
 
 **Status badges:** `VALIDATED` `#16A34A` · `EMERGING_UNVERIFIED` `#D97706` · HIGH confidence `#0284C7`
 
@@ -113,7 +124,10 @@ pytest
 Requirements-first SDD under `specs/001-ni-xmas-trends/`, implemented in `src/` with pytest coverage and security/compliance tests.
 
 **Which data does it use?**  
-Aggregated demographic statistics attributed to **NISRA / OpenDataNI** (OGL v3.0), plus allowlisted open web signals (e.g. Reddit, Wikimedia) when live fetch succeeds. Bundled JSON snapshots ship in `data/raw/` for reproducible offline runs.
+Live-first when `NIYP_ALLOW_LIVE_FETCH=true`: **NISRA PxStat** cube `MYE01T09`, **Wikimedia Pageviews REST**, **OpenDataNI CKAN**, optional **Google Trends** (`pytrends`, GB-NIR), and Reddit when not blocked. Each run writes a dated folder under `data/raw/snapshots/` plus `fetch_manifest.json` (HTTP status per host). Tests replay the committed snapshot with live fetch disabled.
+
+**Why did v0.1 show 0 live rows?**  
+Wikimedia used the wrong project segment (`en.wikipedia.org` → **404 invalid route**). Reddit often returns **403** without OAuth.
 
 **How do scores work?**  
 `validated_demand_score` (0–100) combines mean signal strength, demographic cohort fit, and a stability term. Gifts need signals from **at least two** source families to be `VALIDATED`. See `src/warehouse/scoring.sql`.

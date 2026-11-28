@@ -9,7 +9,8 @@ from typing import Any
 import duckdb
 
 from src.config import GIFT_COHORTS, LGD_REGISTRY, settings
-from src.ingestion.trend_signals import SOURCE_TEMPLATES, gift_catalog
+from src.ingestion.catalog import GIFT_CATALOG
+from src.ingestion.trend_signals import SOURCE_TEMPLATES
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ def build_warehouse(
             con.execute("INSERT INTO dim_cohort VALUES (?)", [cohort])
 
         con.execute("DELETE FROM dim_gift")
-        for gift in gift_catalog():
+        for gift in GIFT_CATALOG:
             con.execute(
                 "INSERT INTO dim_gift VALUES (?, ?, ?)",
                 [gift["slug"], gift["label"], gift["cohort"]],

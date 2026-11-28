@@ -1,0 +1,9 @@
+{
+  "source": "nisra_pxstat_mye01t09",
+  "url": "https://ws-data.nisra.gov.uk/public/api.restful/PxStat.Data.Cube_API.ReadDataset/MYE01T09/JSON-stat/2.0/en",
+  "fetch_ok": true,
+  "status_code": 200,
+  "row_count": 40,
+  "year": "2025",
+  "fetched_at": "2026-11-28T16:20:43Z"
+}

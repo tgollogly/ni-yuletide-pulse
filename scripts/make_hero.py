@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate assets/hero-ni-yuletide-pulse.png (festive banner, ~1600x500)."""
+"""Generate assets/hero-ni-yuletide-pulse.png — 2× render, downscale to 1600×500."""
 
 from __future__ import annotations
 
@@ -7,18 +7,31 @@ import math
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "assets" / "hero-ni-yuletide-pulse.png"
+FONT_DIR = REPO / "assets" / "fonts"
 
-NAVY = (8, 18, 40)
 CITIES = [
-    ("Belfast", "#0EA5E9"),
-    ("Derry", "#10B981"),
-    ("Newry", "#F59E0B"),
-    ("Lisburn", "#6366F1"),
-    ("Armagh", "#F43F5E"),
+    ("Belfast", "#0072B2", (0.58, 0.38)),
+    ("Derry", "#009E73", (0.32, 0.28)),
+    ("Newry", "#E69F00", (0.48, 0.72)),
+    ("Lisburn", "#CC79A7", (0.54, 0.48)),
+    ("Armagh", "#D55E00", (0.42, 0.55)),
+]
+
+NI_SILHOUETTE = [
+    (0.25, 0.22),
+    (0.62, 0.12),
+    (0.78, 0.18),
+    (0.72, 0.38),
+    (0.68, 0.55),
+    (0.62, 0.78),
+    (0.45, 0.86),
+    (0.28, 0.74),
+    (0.20, 0.52),
+    (0.22, 0.32),
 ]
 
 
@@ -27,97 +40,114 @@ def _hex_rgb(h: str) -> tuple[int, int, int]:
     return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4))
 
 
-def _snowflakes(draw: ImageDraw.ImageDraw, w: int, h: int, rng: random.Random) -> None:
-    for _ in range(140):
-        x = rng.randint(0, w - 1)
-        y = rng.randint(0, h - 1)
-        r = rng.randint(1, 3)
-        alpha = rng.randint(40, 180)
-        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, alpha))
+def _lerp(a: int, b: int, t: float) -> int:
+    return int(a + (b - a) * t)
 
 
-def _string_lights(draw: ImageDraw.ImageDraw, y: int, w: int, rng: random.Random) -> None:
-    bulb_colors = [_hex_rgb(c[1]) for c in CITIES] + [(255, 221, 160), (220, 38, 38)]
-    step = 48
-    for x in range(24, w - 24, step):
-        col = bulb_colors[rng.randint(0, len(bulb_colors) - 1)]
-        draw.line((x, 42, x + step, y + 8), fill=(80, 90, 110), width=2)
-        bx, by = x + step // 2, y + 10
-        draw.ellipse((bx - 7, by - 10, bx + 7, by + 6), fill=(*col, 200))
-        draw.ellipse((bx - 3, by - 6, bx + 3, by + 2), fill=(255, 255, 255, 80))
-
-
-def _gradient_sky(img: Image.Image) -> None:
+def _gradient(img: Image.Image) -> None:
     w, h = img.size
     px = img.load()
+    top = (4, 12, 32)
+    bottom = (15, 30, 68)
     for y in range(h):
         t = y / max(h - 1, 1)
-        r = int(NAVY[0] + t * 12)
-        g = int(NAVY[1] + t * 8)
-        b = int(NAVY[2] + t * 18)
         for x in range(w):
+            r = _lerp(top[0], bottom[0], t)
+            g = _lerp(top[1], bottom[1], t)
+            b = _lerp(top[2], bottom[2], t)
             px[x, y] = (r, g, b, 255)
 
 
-def _font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    candidates = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-        if bold
-        else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
-        if bold
-        else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    ]
-    for path in candidates:
-        if Path(path).is_file():
-            return ImageFont.truetype(path, size=size)
-    return ImageFont.load_default()
+def _bokeh(layer: Image.Image, w: int, h: int, rng: random.Random) -> None:
+    draw = ImageDraw.Draw(layer)
+    for _ in range(55):
+        x, y = rng.randint(0, w), rng.randint(0, h)
+        rad = rng.randint(12, 44)
+        gold = (201, 162, 39, rng.randint(12, 38))
+        draw.ellipse((x - rad, y - rad, x + rad, y + rad), fill=gold)
+
+
+def _snow(layer: Image.Image, w: int, h: int, rng: random.Random) -> None:
+    draw = ImageDraw.Draw(layer)
+    for _ in range(220):
+        x, y = rng.randint(0, w), rng.randint(0, h)
+        r = rng.randint(1, 3)
+        draw.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rng.randint(40, 160)))
+
+
+def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
+    path = FONT_DIR / name
+    return ImageFont.truetype(str(path), size=size)
 
 
 def main() -> None:
-    w, h = 1600, 500
-    rng = random.Random(2026)
-    img = Image.new("RGBA", (w, h), NAVY + (255,))
-    _gradient_sky(img)
-    draw = ImageDraw.Draw(img)
-    _string_lights(draw, 36, w, rng)
+    rw, rh = 3200, 1000
+    rng = random.Random(20261128)
+    base = Image.new("RGBA", (rw, rh), (0, 0, 0, 255))
+    _gradient(base)
 
-    for i, (name, hex_col) in enumerate(CITIES):
-        cx = 180 + i * 290
-        cy = h - 95
-        col = _hex_rgb(hex_col)
-        draw.rounded_rectangle((cx - 8, cy - 55, cx + 118, cy + 8), radius=12, fill=(*col, 90))
-        draw.text((cx, cy - 42), name, font=_font(22, bold=True), fill=col)
+    bokeh = Image.new("RGBA", (rw, rh), (0, 0, 0, 0))
+    _bokeh(bokeh, rw, rh, rng)
+    base = Image.alpha_composite(base, bokeh)
 
+    draw = ImageDraw.Draw(base)
+    map_w, map_h = int(rw * 0.36), int(rh * 0.72)
+    ox, oy = int(rw * 0.08), int(rh * 0.14)
+    poly = [(ox + int(x * map_w), oy + int(y * map_h)) for x, y in NI_SILHOUETTE]
+    draw.polygon(poly, fill=(30, 48, 90, 180), outline=(201, 162, 39, 120))
+
+    for name, colour, (nx, ny) in CITIES:
+        cx = ox + int(nx * map_w)
+        cy = oy + int(ny * map_h)
+        rgb = _hex_rgb(colour)
+        for glow in (36, 24, 14):
+            alpha = 40 if glow > 20 else 110
+            draw.ellipse((cx - glow, cy - glow, cx + glow, cy + glow), fill=(*rgb, alpha))
+        draw.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=(*rgb, 255))
+        draw.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), fill=(255, 255, 255, 200))
+        label_font = _font("Inter-Regular.ttf", 28)
+        tw = draw.textlength(name, font=label_font)
+        draw.text((cx - tw / 2, cy + 16), name, font=label_font, fill=(248, 250, 252))
+
+    title_font = _font("LibreBaskerville-Bold.ttf", 108)
+    sub_font = _font("Inter-Regular.ttf", 42)
     title = "NI Yuletide Pulse"
-    subtitle = "Christmas gift trend signals · five NI council areas"
-    title_font = _font(64, bold=True)
-    sub_font = _font(26, bold=False)
+    subtitle = "Open signals · five councils · honest trend estimates"
     tw = draw.textlength(title, font=title_font)
-    draw.text(((w - tw) / 2, 130), title, font=title_font, fill=(248, 250, 252))
+    draw.text((rw * 0.52 - tw / 2, rh * 0.22), title, font=title_font, fill=(250, 250, 252))
     sw = draw.textlength(subtitle, font=sub_font)
-    draw.text(((w - sw) / 2, 215), subtitle, font=sub_font, fill=(148, 163, 184))
+    draw.text((rw * 0.52 - sw / 2, rh * 0.37), subtitle, font=sub_font, fill=(203, 213, 225))
 
-    flake_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    flake_draw = ImageDraw.Draw(flake_layer)
-    _snowflakes(flake_draw, w, h, rng)
-    img = Image.alpha_composite(img, flake_layer)
+    for i, (name, colour, _) in enumerate(CITIES):
+        bx = int(rw * 0.50 + i * 140)
+        by = int(rh * 0.76)
+        rgb = _hex_rgb(colour)
+        draw.rounded_rectangle((bx, by, bx + 118, by + 52), radius=16, fill=rgb)
+        cf = _font("Inter-Regular.ttf", 26)
+        tw = draw.textlength(name, font=cf)
+        draw.text((bx + (118 - tw) / 2, by + 12), name, font=cf, fill=(255, 255, 255))
 
-    star_y = 88
-    for sx in range(120, w, 200):
-        draw = ImageDraw.Draw(img)
-        for angle in range(0, 360, 72):
-            rad = math.radians(angle)
-            x2 = sx + int(10 * math.cos(rad))
-            y2 = star_y + int(10 * math.sin(rad))
-            draw.line((sx, star_y, x2, y2), fill=(255, 255, 255, 60), width=1)
+    snow = Image.new("RGBA", (rw, rh), (0, 0, 0, 0))
+    _snow(snow, rw, rh, rng)
+    base = Image.alpha_composite(base, snow)
 
+    star_x, star_y = int(rw * 0.52), int(rh * 0.12)
+    star = ImageDraw.Draw(base)
+    for ang in range(0, 360, 72):
+        rad = math.radians(ang)
+        star.line(
+            (star_x, star_y, star_x + int(28 * math.cos(rad)), star_y + int(28 * math.sin(rad))),
+            fill=(201, 162, 39, 200),
+            width=3,
+        )
+
+    out = base.filter(ImageFilter.GaussianBlur(radius=0.4)).resize((1600, 500), Image.Resampling.LANCZOS)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(OUT, format="PNG", optimize=True)
-    size_kb = OUT.stat().st_size / 1024
-    print(f"Wrote {OUT} ({size_kb:.1f} KiB)")
-    if size_kb > 300:
-        raise SystemExit(f"Hero exceeds 300 KiB ({size_kb:.1f})")
+    out.convert("RGB").save(OUT, format="PNG", optimize=True)
+    kb = OUT.stat().st_size / 1024
+    print(f"Wrote {OUT} ({kb:.1f} KiB)")
+    if kb > 400:
+        raise SystemExit(f"Hero exceeds 400 KiB ({kb:.1f})")
 
 
 if __name__ == "__main__":
