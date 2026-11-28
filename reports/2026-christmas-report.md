@@ -3,7 +3,7 @@
 > **Not retail sales data.** These are public **signals** scored into `validated_demand_score` — useful for the portfolio pipeline, not the high street ledger.
 
 **Live fetch (UTC):** 2026-11-28T16:20:43Z  
-**Repro snapshot:** `data/raw/snapshots/20261128T162043/`  
+**Repro snapshot:** `data/raw/snapshots/20261128T162500/`  
 **Engine:** 0.1.0
 
 ## Why the earlier run had 0/120 live rows
@@ -19,10 +19,10 @@ The Wikimedia URL used `en.wikipedia.org` in the path segment. The Pageviews API
 | OpenDataNI package | **30 / 30** | `package_show?id=mye01t09` | `admin.opendatani.gov.uk` **200** |
 | Google Trends (`pytrends`) | **10 / 30** | `GB-NIR` keywords | **2 / 6** keywords returned data; others **429** or empty |
 | Reddit r/northernireland | **0 / 30** | public JSON | **403 Blocked** (`www` + `old`) |
-| **Trend signals total** | **70 / 120** live-enriched | | **50** proxy fallback rows |
+| **Trend signals total** | **60 / 120** live-enriched (latest) | | **60** proxy fallback rows |
 | Scored warehouse | 30 city × gift | DuckDB | |
 
-Per-origin live counts: `wikimedia_pageviews_live` **30**, `opendata_ni_package_live` **30**, `google_trends_live` **10**.
+Per-origin live counts (latest): `wikimedia_pageviews_live` **30**, `opendata_ni_package_live` **30** (Google Trends **429** in this ingest).
 
 ### Wikimedia articles (last daily views in series)
 
@@ -33,7 +33,7 @@ Per-origin live counts: `wikimedia_pageviews_live` **30**, `opendata_ni_package_
 | Local Experience Voucher | `Gift_card` | 52 |
 | Kids STEM Kit | `STEM` | 49 |
 | Smart Home Speaker | `Smart_speaker` | 33 |
-| Insulated Thermal Mug | `Travel_mug` | 0 |
+| Insulated Thermal Mug | `Vacuum_flask` | (see live series) |
 
 ### Google Trends (GB-NIR)
 
@@ -43,15 +43,19 @@ Per-origin live counts: `wikimedia_pageviews_live` **30**, `opendata_ni_package_
 | `experience voucher` | index **0** → live (flat) |
 | `smart speaker`, `gin gift`, `stem toys`, `travel mug` | **429 / empty** → proxy fallback |
 
-Full HTTP diagnostics: [`fetch_manifest.json`](../data/raw/snapshots/20261128T162043/fetch_manifest.json).
+Full HTTP diagnostics: [`fetch_manifest.json`](../data/raw/snapshots/20261128T162500/fetch_manifest.json).
 
 ## Key findings (live warehouse, fetched 2026-11-28)
 
 Caveat: scores blend **live** and **proxy** signals; they are **not** audited Christmas sales.
 
-1. **Smart Home Speaker** leads on average (**82.85** mean across councils).
-2. **Insulated Thermal Mug** second (**75.32** mean).
-3. **Board Games** lowest category mean (**46.48**) despite live Wikimedia attention on `Board_game`.
+1. **Board Games** leads on average (**71.71** mean across councils).
+2. **Local Experience Voucher** second (**71.08** mean).
+3. **Insulated Thermal Mug** third (**70.43** mean) with Wikipedia article **`Vacuum_flask`** (replacing sparse `Travel_mug` series).
+
+### Scoring note (Board Games vs live pageviews)
+
+High Wikipedia daily views on `Board_game` did not imply a high score under the old `recent_mean / peak` Wikimedia transform (recent average was small relative to a seasonal peak). The warehouse also mixed in per-council **proxy** Reddit values when Reddit returned **403**. Scores are a **blend of four sources plus cohort fit** — not pageviews alone. See `src/ingestion/trend_signals.py` and `scoring.sql`.
 
 ## Charts
 

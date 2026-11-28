@@ -17,5 +17,14 @@ GIFT_WIKI_ARTICLE: dict[str, str] = {
     "craft-gin-set": "Gin",
     "experience-voucher": "Gift_card",
     "kids-stem-kit": "STEM",
-    "thermal-mug": "Travel_mug",
+    "thermal-mug": "Vacuum_flask",
+}
+
+GIFT_WIKI_LABEL: dict[str, str] = {
+    "smart-home-speaker": "Smart speaker",
+    "board-games": "Board game",
+    "craft-gin-set": "Gin",
+    "experience-voucher": "Gift card",
+    "kids-stem-kit": "STEM",
+    "thermal-mug": "Vacuum flask",
 }

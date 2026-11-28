@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-28T16:20:43Z",
+  "fetched_at": "2026-11-28T16:25:57Z",
   "use_live": true,
   "sources": {
     "wikimedia": {
@@ -50,13 +50,13 @@
           "last_views": 49
         },
         "thermal-mug": {
-          "article": "Travel_mug",
-          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Travel_mug/daily/20260930/20261128",
+          "article": "Vacuum_flask",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Vacuum_flask/daily/20260930/20261128",
           "ok": true,
           "status_code": 200,
           "error": null,
-          "points": 49,
-          "last_views": 0
+          "points": 59,
+          "last_views": 178
         }
       }
     },
@@ -65,34 +65,33 @@
         "smart-home-speaker": {
           "keyword": "smart speaker",
           "geo": "GB-NIR",
-          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522smart%2Bspeaker%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDlagAGNz-q9gGIi_w04Edf1Y8vHPmqNZkm8dJDz9m7oMK7AWDHGrdk02hslYdVqzP_j1E9azSucHD4DICclJaAUNg8JmvopTKrNEu (Caused by ResponseError('too many 429 error responses'))"
+          "ok": true,
+          "latest_index": 0.0
         },
         "board-games": {
           "keyword": "board games",
           "geo": "GB-NIR",
-          "ok": true,
-          "latest_index": 14.0
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522board%2Bgames%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQ0D2jbGJaBrNgGIi_ThqTPVUtT64d7M1xv9NhpYSQRde84ry73x8JrWOlcuU1DL6WjWQV3qQZl5xxaEDICclJaAUNgue7rjrK8qIgg (Caused by ResponseError('too many 429 error responses'))"
         },
         "craft-gin-set": {
           "keyword": "gin gift",
           "geo": "GB-NIR",
-          "error": "empty_frame"
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522gin%2Bgift%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDlagAGJeBrNgGIi8Ruq7gtETwtegrjObFdK5sDIzWCNM5gnLj5-le7AkmlPggDbtPjSBDrDcZpJYZpjICclJaAUNg9YnXo_qpwuLwAQ (Caused by ResponseError('too many 429 error responses'))"
         },
         "experience-voucher": {
           "keyword": "experience voucher",
           "geo": "GB-NIR",
-          "ok": true,
-          "latest_index": 0.0
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522experience%2Bvoucher%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDFGW3GJiBrNgGIi_bhb-mjVqlz-lSepJdQMfy99NDhJs4OjOZQqChfhQ1PLgrszA1m9PDKPt217HXnzICclJaAUNggtygycTa-YQV (Caused by ResponseError('too many 429 error responses'))"
         },
         "kids-stem-kit": {
           "keyword": "stem toys",
           "geo": "GB-NIR",
-          "error": "empty_frame"
+          "error": "RetryError: HTTPSConnectionPool(host='trends.google.com', port=443): Max retries exceeded with url: /trends/api/explore?hl=en-GB&tz=360&req=%7B%22comparisonItem%22%3A+%5B%7B%22keyword%22%3A+%22stem+toys%22%2C+%22time%22%3A+%22today+3-m%22%2C+%22geo%22%3A+%22GB-NIR%22%7D%5D%2C+%22category%22%3A+0%2C+%22property%22%3A+%22%22%7D (Caused by ResponseError('too many 429 error responses'))"
         },
         "thermal-mug": {
           "keyword": "travel mug",
           "geo": "GB-NIR",
-          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/widgetdata/multiline%3Freq%3D%257B%2522time%2522%253A%2B%25222026-08-28%2B2026-11-28%2522%252C%2B%2522resolution%2522%253A%2B%2522DAY%2522%252C%2B%2522locale%2522%253A%2B%2522en-GB%2522%252C%2B%2522comparisonItem%2522%253A%2B%255B%257B%2522geo%2522%253A%2B%257B%2522region%2522%253A%2B%2522GB-NIR%2522%257D%252C%2B%2522complexKeywordsRestriction%2522%253A%2B%257B%2522keyword%2522%253A%2B%255B%257B%2522type%2522%253A%2B%2522BROAD%2522%252C%2B%2522value%2522%253A%2B%2522travel%2Bmug%2522%257D%255D%257D%257D%255D%252C%2B%2522requestOptions%2522%253A%2B%257B%2522property%2522%253A%2B%2522%2522%252C%2B%2522backend%2522%253A%2B%2522IZG%2522%252C%2B%2522category%2522%253A%2B0%257D%252C%2B%2522userConfig%2522%253A%2B%257B%2522userType%2522%253A%2B%2522USER_TYPE_SCRAPER%2522%257D%257D%26token%3DAGoL8K8AAAAAawxQ4CMJLkL1Q2SL_dCOC-26ZX-r1xcN%26tz%3D360&q=EgQ0D2jbGOD-q9gGIi-sXvjxEi0vXTzVwBD71JdwWIc-NRMTNtwLj2USMBx8KlnwIieY5Bb2YSHZG8JbaTICclJaAUNgz7Hyi4SClJkh (Caused by ResponseError('too many 429 error responses'))"
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522travel%2Bmug%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQ0DmiMGJqBrNgGIi_mA2poRS4Q4GaH2oLvmw7WvLa7AgT7-Pst5lLzTbUN5Jh6psUWomQI5bH_hPogBzICclJaAUNghbXYp76D88eVAQ (Caused by ResponseError('too many 429 error responses'))"
         }
       }
     },
@@ -112,7 +111,7 @@
       "resources": 4
     }
   },
-  "live_enriched_rows": 70,
+  "live_enriched_rows": 65,
   "total_rows": 120,
   "fetch_diagnostics": {
     "wikimedia.org": {

@@ -14,23 +14,24 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 ## Live results (fetched 2026-11-28)
 
-> Public **signals**, not retail POS data. Full provenance, HTTP codes, and failures are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** and [`data/raw/snapshots/20261128T162043/fetch_manifest.json`](data/raw/snapshots/20261128T162043/fetch_manifest.json).
+> Public **signals**, not retail POS data. Full provenance, HTTP codes, and failures are in **[reports/2026-christmas-report.md](reports/2026-christmas-report.md)** and [`data/raw/snapshots/20261128T162500/fetch_manifest.json`](data/raw/snapshots/20261128T162500/fetch_manifest.json).
 
 **Live row counts (120 signal rows total):**
 
 | Source | Live rows | Status |
 |--------|----------:|--------|
 | NISRA PxStat demographics | 40 / 40 | `ws-data.nisra.gov.uk` 200 |
-| Wikimedia Pageviews (6 articles) | 30 / 30 | Fixed API path `en.wikipedia` (was `en.wikipedia.org` → 404) |
+| Wikimedia Pageviews (6 articles; thermal mug → `Vacuum_flask`) | 30 / 30 | `wikimedia.org` 200 |
 | OpenDataNI package metadata | 30 / 30 | `admin.opendatani.gov.uk` 200 |
-| Google Trends (`pytrends`, GB-NIR) | 10 / 30 | 2/6 keywords OK; rest 429/empty |
-| Reddit public JSON | 0 / 30 | 403 Blocked |
-| **Total live-enriched signals** | **70 / 120** | 50 proxy fallback rows |
+| Google Trends (`pytrends`, GB-NIR) | 0–10 / 30 | often **429** in automation |
+| Reddit public JSON | 0 / 30 | 403 Blocked — flat fallback when blocked |
+| **Total live-enriched signals** | **60 / 120** (latest run) | 60 proxy fallback rows |
 
-From the live warehouse run:
+From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallback):
 
-1. **Smart Home Speaker** leads (**82.85** mean score across councils).
-2. **Insulated Thermal Mug** is second (**75.32** mean).
+1. **Board Games** leads (**71.71** mean score across councils).
+2. **Local Experience Voucher** second (**71.08** mean).
+3. **Insulated Thermal Mug** third (**70.43** mean).
 3. All **30** scored rows remain **VALIDATED** (≥2 source keys present); **HIGH** confidence — rule satisfaction, not market proof.
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)

@@ -47,14 +47,21 @@ def _synthetic_signal(
 
 
 def _wikimedia_intensity(series: list[dict[str, Any]] | None) -> float | None:
+    """
+    Log-scaled mean of recent daily views (not peak-normalised — that punished steady
+    high-traffic articles such as Board_game).
+    """
     if not series:
         return None
     views = [p["views"] for p in series if p.get("views") is not None]
     if not views:
         return None
-    peak = max(max(views), 1)
+    import math
+
     recent = views[-14:]
-    return round(min(1.0, (sum(recent) / len(recent)) / peak), 4)
+    avg = sum(recent) / len(recent)
+    # Soft cap ~3k daily views for gift-topic articles on en.wikipedia
+    return round(min(1.0, math.log1p(avg) / math.log1p(3000)), 4)
 
 
 def _snapshot_dir(fetched_at: str) -> Path:
@@ -112,6 +119,11 @@ def collect_trend_signals(*, use_live: bool | None = None) -> list[dict[str, Any
                     signal["signal_value"] = round(reddit_val, 4)
                     signal["live_enriched"] = True
                     signal["signal_origin"] = "reddit_ukni_live"
+                elif source_key == "reddit_ukni" and reddit_val is None:
+                    # Flat neutral when Reddit is blocked — avoid LGD-hash noise in scores
+                    signal["signal_value"] = round(base, 4)
+                    signal["live_enriched"] = False
+                    signal["signal_origin"] = "proxy_fallback_reddit_blocked"
                 if source_key == "discoverni_opendata" and opendata_val is not None:
                     signal["signal_value"] = round(opendata_val, 4)
                     signal["live_enriched"] = True

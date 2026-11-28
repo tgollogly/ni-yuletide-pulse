@@ -1,0 +1,141 @@
+{
+  "fetched_at": "2026-11-28T16:25:00Z",
+  "use_live": true,
+  "sources": {
+    "wikimedia": {
+      "gifts": {
+        "smart-home-speaker": {
+          "article": "Smart_speaker",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Smart_speaker/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 33
+        },
+        "board-games": {
+          "article": "Board_game",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Board_game/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 524
+        },
+        "craft-gin-set": {
+          "article": "Gin",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gin/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 942
+        },
+        "experience-voucher": {
+          "article": "Gift_card",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Gift_card/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 52
+        },
+        "kids-stem-kit": {
+          "article": "STEM",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/STEM/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 49
+        },
+        "thermal-mug": {
+          "article": "Vacuum_flask",
+          "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/Vacuum_flask/daily/20260930/20261128",
+          "ok": true,
+          "status_code": 200,
+          "error": null,
+          "points": 59,
+          "last_views": 178
+        }
+      }
+    },
+    "google_trends": {
+      "gifts": {
+        "smart-home-speaker": {
+          "keyword": "smart speaker",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522smart%2Bspeaker%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDlJsQGN2ArNgGIi-a6lkb1hnIVOXhZoIY0RiBZ5IoySd37Y16RGr66-oD0Dez0Gn73NoNFbSnJl8vhjICclJaAUNgwL6tpP7kqvfcAQ (Caused by ResponseError('too many 429 error responses'))"
+        },
+        "board-games": {
+          "keyword": "board games",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522board%2Bgames%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQSvTo4GN6ArNgGIi886hs1mFcAo1RXxahnIuvqRpxiShd0CDJbvguB-ixQf416vlP3pzc8Y-LwaMnERDICclJaAUNgyvTugpLFv46SAQ (Caused by ResponseError('too many 429 error responses'))"
+        },
+        "craft-gin-set": {
+          "keyword": "gin gift",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522gin%2Bgift%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDlJsQGN-ArNgGIi9X0EA_hl2v_BczS9_Nr-2eSv7pji6XfzbD1ikI50BIhE2O4hjZqwRBAy2xXpOvHzICclJaAUNgsdL4rrLM5a4c (Caused by ResponseError('too many 429 error responses'))"
+        },
+        "experience-voucher": {
+          "keyword": "experience voucher",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522experience%2Bvoucher%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQ0DmiMGOCArNgGIi_sjT_RMTdZJ7Hgt3m6LFxHqyIjh3ogtWFwgMJ7bH2fmenMQ-NDqdGVK2VIb880xjICclJaAUNg__bAkbjbkLN0 (Caused by ResponseError('too many 429 error responses'))"
+        },
+        "kids-stem-kit": {
+          "keyword": "stem toys",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522stem%2Btoys%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQ0DmiMGOGArNgGIi-u4_aG9EmdzhBIEA_Nw21Nxd54mkpfCVKHg12tY4-QV9eoUK4xZIfJy_zjh-kEpTICclJaAUNgubWtr97f6-vrAQ (Caused by ResponseError('too many 429 error responses'))"
+        },
+        "thermal-mug": {
+          "keyword": "travel mug",
+          "geo": "GB-NIR",
+          "error": "RetryError: HTTPSConnectionPool(host='www.google.com', port=443): Max retries exceeded with url: /sorry/index?continue=https://trends.google.com/trends/api/explore%3Fhl%3Den-GB%26tz%3D360%26req%3D%257B%2522comparisonItem%2522%253A%2B%255B%257B%2522keyword%2522%253A%2B%2522travel%2Bmug%2522%252C%2B%2522time%2522%253A%2B%2522today%2B3-m%2522%252C%2B%2522geo%2522%253A%2B%2522GB-NIR%2522%257D%255D%252C%2B%2522category%2522%253A%2B0%252C%2B%2522property%2522%253A%2B%2522%2522%257D&hl=en-GB&q=EgQDDFLIGOKArNgGIi9lRxupbd94PnX7A1H9gV2xzh1NtfH47g6fCJo88n7nRDaTIb1xvru5m2rnxfh9HDICclJaAUNgj9X_vc2TxIJF (Caused by ResponseError('too many 429 error responses'))"
+        }
+      }
+    },
+    "reddit": {
+      "ok": false,
+      "urls_tried": [
+        "https://www.reddit.com/r/northernireland/hot.json?limit=10",
+        "https://old.reddit.com/r/northernireland/hot.json?limit=10"
+      ],
+      "error": "reddit_blocked_or_unavailable"
+    },
+    "opendata_ni": {
+      "url": "https://admin.opendatani.gov.uk/api/3/action/package_show?id=mye01t09",
+      "ok": true,
+      "status_code": 200,
+      "error": null,
+      "resources": 4
+    }
+  },
+  "live_enriched_rows": 60,
+  "total_rows": 120,
+  "fetch_diagnostics": {
+    "wikimedia.org": {
+      "attempts": 6,
+      "ok": 6,
+      "last_status": 200,
+      "last_error": null
+    },
+    "www.reddit.com": {
+      "attempts": 1,
+      "ok": 0,
+      "last_status": 403,
+      "last_error": "HTTP 403 Blocked"
+    },
+    "old.reddit.com": {
+      "attempts": 1,
+      "ok": 0,
+      "last_status": 403,
+      "last_error": "HTTP 403 Blocked"
+    },
+    "admin.opendatani.gov.uk": {
+      "attempts": 1,
+      "ok": 1,
+      "last_status": 200,
+      "last_error": null
+    }
+  }
+}
