@@ -127,12 +127,13 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
     n_cities = len(cities)
     n_groups = 3
     fig, ax = prepare_figure(
-        (13, 7.2),
+        (13, 7.4),
         "Top 3 gift signals in each council area",
         "Grouped bars = top three gifts per council; colours match the gift ranking chart. Y-axis 60–75 (not from zero).",
         SOURCE_FOOTER,
     )
-    fig.subplots_adjust(top=0.78, bottom=0.22, left=0.10, right=0.98)
+    # Keep header (title + subtitle) clear of plot and legend.
+    fig.subplots_adjust(top=0.72, bottom=0.36, left=0.10, right=0.98)
     x = np.arange(n_cities)
     bar_w = 0.24
     offsets = (np.arange(n_groups) - (n_groups - 1) / 2) * bar_w
@@ -165,7 +166,17 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
     ax.set_ylabel("Demand score (0–100)")
     ax.set_ylim(y_floor, y_ceil)
     ax.axhline(y_floor, color=MUTED, linewidth=0.8, linestyle="--", alpha=0.6, zorder=1)
-    ax.text(0.01, 0.98, "Y-axis zoomed; does not start at zero", transform=ax.transAxes, fontsize=9, color=MUTED, va="top")
+    ax.text(
+        0.0,
+        1.02,
+        "Y-axis zoomed; does not start at zero",
+        transform=ax.transAxes,
+        fontsize=9,
+        color=MUTED,
+        va="bottom",
+        ha="left",
+        clip_on=False,
+    )
     ax.tick_params(axis="y", labelsize=12)
     for bars, heights, colours in all_bars:
         for bar, val, fc in zip(bars, heights, colours, strict=True):
@@ -188,15 +199,16 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
     fig.legend(
         handles=handles,
         loc="upper center",
-        bbox_to_anchor=(0.52, 0.96),
+        bbox_to_anchor=(0.52, 0.155),
         ncol=3,
         frameon=False,
         fontsize=10,
         handlelength=1.2,
-        columnspacing=1.6,
+        columnspacing=1.8,
+        borderaxespad=0.4,
     )
     path = OUT_DIR / "per-city-top-signal.png"
-    fig.savefig(path, bbox_inches="tight")
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
     return path
 

@@ -11,7 +11,7 @@ Spec-driven research engine for **Christmas gift trend signals** across five Nor
 
 ![NI Yuletide Pulse — Christmas 2026 banner](assets/hero-ni-yuletide-pulse.png)
 
-*Yuletide tagline: open-data signals for five councils—festive curiosity, not the Christmas ledger.*
+*Festive open-data signals for five Northern Ireland councils, not shop sales.*
 
 ![Festive section divider](assets/christmas-divider.svg)
 
