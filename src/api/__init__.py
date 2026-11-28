@@ -1,0 +1,1 @@
+"""REQ-007: FastAPI application package."""

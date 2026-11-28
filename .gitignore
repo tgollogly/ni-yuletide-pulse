@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+reports/_score_chart.png
+reports/_tmp_report.pdf
+*.egg-info/
+dist/
+build/

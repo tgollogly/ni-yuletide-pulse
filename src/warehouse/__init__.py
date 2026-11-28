@@ -1,0 +1,1 @@
+"""REQ-005, REQ-006: DuckDB warehouse."""

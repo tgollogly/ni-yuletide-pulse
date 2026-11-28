@@ -1,0 +1,362 @@
+[
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "18-24",
+    "population_share": 0.08,
+    "median_age_band": "18-24",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "25-34",
+    "population_share": 0.1,
+    "median_age_band": "25-34",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "35-44",
+    "population_share": 0.12,
+    "median_age_band": "35-44",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "45-54",
+    "population_share": 0.14,
+    "median_age_band": "45-54",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "55-64",
+    "population_share": 0.16,
+    "median_age_band": "55-64",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "65+",
+    "population_share": 0.08,
+    "median_age_band": "65+",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "families",
+    "population_share": 0.1,
+    "median_age_band": "families",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000003",
+    "city_name": "Belfast",
+    "cohort": "all_ages",
+    "population_share": 0.12,
+    "median_age_band": "all_ages",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "18-24",
+    "population_share": 0.08,
+    "median_age_band": "18-24",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "25-34",
+    "population_share": 0.1,
+    "median_age_band": "25-34",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "35-44",
+    "population_share": 0.12,
+    "median_age_band": "35-44",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "45-54",
+    "population_share": 0.14,
+    "median_age_band": "45-54",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "55-64",
+    "population_share": 0.16,
+    "median_age_band": "55-64",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "65+",
+    "population_share": 0.08,
+    "median_age_band": "65+",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "families",
+    "population_share": 0.1,
+    "median_age_band": "families",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000005",
+    "city_name": "Derry",
+    "cohort": "all_ages",
+    "population_share": 0.12,
+    "median_age_band": "all_ages",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "18-24",
+    "population_share": 0.08,
+    "median_age_band": "18-24",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "25-34",
+    "population_share": 0.1,
+    "median_age_band": "25-34",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "35-44",
+    "population_share": 0.12,
+    "median_age_band": "35-44",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "45-54",
+    "population_share": 0.14,
+    "median_age_band": "45-54",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "55-64",
+    "population_share": 0.16,
+    "median_age_band": "55-64",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "65+",
+    "population_share": 0.08,
+    "median_age_band": "65+",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "families",
+    "population_share": 0.1,
+    "median_age_band": "families",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000010",
+    "city_name": "Newry",
+    "cohort": "all_ages",
+    "population_share": 0.12,
+    "median_age_band": "all_ages",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "18-24",
+    "population_share": 0.08,
+    "median_age_band": "18-24",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "25-34",
+    "population_share": 0.1,
+    "median_age_band": "25-34",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "35-44",
+    "population_share": 0.12,
+    "median_age_band": "35-44",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "45-54",
+    "population_share": 0.14,
+    "median_age_band": "45-54",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "55-64",
+    "population_share": 0.16,
+    "median_age_band": "55-64",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "65+",
+    "population_share": 0.08,
+    "median_age_band": "65+",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "families",
+    "population_share": 0.1,
+    "median_age_band": "families",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000007",
+    "city_name": "Lisburn",
+    "cohort": "all_ages",
+    "population_share": 0.12,
+    "median_age_band": "all_ages",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "18-24",
+    "population_share": 0.08,
+    "median_age_band": "18-24",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "25-34",
+    "population_share": 0.1,
+    "median_age_band": "25-34",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "35-44",
+    "population_share": 0.12,
+    "median_age_band": "35-44",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "45-54",
+    "population_share": 0.14,
+    "median_age_band": "45-54",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "55-64",
+    "population_share": 0.16,
+    "median_age_band": "55-64",
+    "households_with_children_pct": 0.25,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "65+",
+    "population_share": 0.08,
+    "median_age_band": "65+",
+    "households_with_children_pct": 0.3,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "families",
+    "population_share": 0.1,
+    "median_age_band": "families",
+    "households_with_children_pct": 0.35,
+    "source": "nisra_opendatani_fallback"
+  },
+  {
+    "lgd_code": "N09000002",
+    "city_name": "Armagh",
+    "cohort": "all_ages",
+    "population_share": 0.12,
+    "median_age_band": "all_ages",
+    "households_with_children_pct": 0.4,
+    "source": "nisra_opendatani_fallback"
+  }
+]
