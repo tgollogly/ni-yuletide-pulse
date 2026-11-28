@@ -29,7 +29,6 @@ def _city_table() -> Table:
 
 def run_ingestion(*, skip_warehouse: bool = False) -> dict[str, int]:
     """Run full ingest pipeline."""
-    from pathlib import Path
     import json
 
     from src.config import RAW_DIR

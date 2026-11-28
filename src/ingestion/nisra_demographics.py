@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -41,7 +41,7 @@ def load_demographics(*, use_cache: bool = True, use_live: bool | None = None) -
   Falls back to committed snapshot, then deterministic fallback.
     """
     use_live = settings.allow_live_fetch if use_live is None else use_live
-    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fetched_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     if use_live:
         rows, meta = fetch_live_demographics()

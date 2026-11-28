@@ -5,13 +5,13 @@ from __future__ import annotations
 import json
 import logging
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from src.config import LGD_REGISTRY, RAW_DIR, settings
-from src.ingestion.http_client import DIAGNOSTICS, reset_diagnostics
 from src.ingestion.catalog import GIFT_CATALOG
+from src.ingestion.http_client import DIAGNOSTICS, reset_diagnostics
 from src.ingestion.live_sources import (
     fetch_all_wikimedia,
     fetch_google_trends_for_gifts,
@@ -73,7 +73,7 @@ def collect_trend_signals(*, use_live: bool | None = None) -> list[dict[str, Any
     """Gather signals from ≥2 families per gift; prefer live public APIs."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     use_live = settings.allow_live_fetch if use_live is None else use_live
-    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    fetched_at = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     reset_diagnostics()
     live_meta: dict[str, Any] = {"fetched_at": fetched_at, "use_live": use_live, "sources": {}}

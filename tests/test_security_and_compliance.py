@@ -5,7 +5,7 @@ import re
 from fastapi.testclient import TestClient
 
 from src.api.main import app
-from src.config import LEGAL_DISCLAIMER_SHORT, OGL_ATTRIBUTION
+from src.config import LEGAL_DISCLAIMER_SHORT
 from src.ingestion.http_client import fetch_json, host_allowed
 
 client = TestClient(app)

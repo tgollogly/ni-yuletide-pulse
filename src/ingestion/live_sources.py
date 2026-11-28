@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from src.ingestion.http_client import fetch_json
 from src.ingestion.catalog import GIFT_CATALOG, GIFT_WIKI_ARTICLE
+from src.ingestion.http_client import fetch_json
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +25,7 @@ OPENDATA_PACKAGE = "https://admin.opendatani.gov.uk/api/3/action/package_show?id
 
 
 def _date_range(days: int = 59) -> tuple[str, str]:
-    end = datetime.now(timezone.utc).date()
+    end = datetime.now(UTC).date()
     start = end - timedelta(days=days)
     return start.strftime("%Y%m%d"), end.strftime("%Y%m%d")
 
