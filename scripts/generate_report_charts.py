@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assets/report/*.png from warehouse + live snapshot artifacts."""
+"""Build assets/report/*-v2026xmas.png from warehouse + live snapshot artifacts."""
 
 from __future__ import annotations
 
@@ -21,6 +21,8 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from matplotlib.patches import Patch
+
+from src.config import IMAGE_RELEASE_SUFFIX
 
 from scripts.chart_style import (
     CHART_BG,
@@ -44,6 +46,10 @@ from scripts.chart_style import (
 from src.ingestion.catalog import GIFT_WIKI_ARTICLE, GIFT_WIKI_LABEL
 
 OUT_DIR = REPO / "assets" / "report"
+
+
+def _chart_path(stem: str) -> Path:
+    return OUT_DIR / f"{stem}{IMAGE_RELEASE_SUFFIX}.png"
 RAW = REPO / "data" / "raw"
 WAREHOUSE = REPO / "data" / "warehouse.duckdb"
 SOURCE_FOOTER = "Signal estimates — not retail sales · OGL NISRA / OpenDataNI where applicable"
@@ -107,7 +113,7 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
     ax.set_xlabel("Average demand score (all councils)")
     ax.set_xlim(0, 100)
     ax.tick_params(axis="both", labelsize=13)
-    path = OUT_DIR / "top-gifts-overall.png"
+    path = _chart_path("top-gifts-overall")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -206,7 +212,7 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
         columnspacing=1.8,
         borderaxespad=0.4,
     )
-    path = OUT_DIR / "per-city-top-signal.png"
+    path = _chart_path("per-city-top-signal")
     fig.savefig(path, bbox_inches="tight", pad_inches=0.08)
     plt.close(fig)
     return path
@@ -251,7 +257,7 @@ def chart_heatmap(con: duckdb.DuckDBPyConnection) -> Path:
     cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
     cbar.set_label("Demand score", fontsize=11)
     cbar.ax.tick_params(labelsize=10)
-    path = OUT_DIR / "score-heatmap.png"
+    path = _chart_path("score-heatmap")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -272,7 +278,7 @@ def chart_live_trend() -> Path:
     if not series_path or not series_path.is_file():
         fig, ax = prepare_figure((11, 5), "Live Wikipedia attention", None, SOURCE_FOOTER)
         ax.text(0.5, 0.5, "No live Wikimedia series in snapshot", ha="center", va="center", transform=ax.transAxes)
-        path = OUT_DIR / "live-pageviews-trend.png"
+        path = _chart_path("live-pageviews-trend")
         fig.savefig(path, bbox_inches="tight")
         plt.close(fig)
         return path
@@ -312,7 +318,7 @@ def chart_live_trend() -> Path:
 
     for j in range(len(items), axes.size):
         axes_flat[j].axis("off")
-    path = OUT_DIR / "live-pageviews-trend.png"
+    path = _chart_path("live-pageviews-trend")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -353,7 +359,7 @@ def chart_signal_origins() -> Path:
         )
     ax.set_ylabel("Signal rows (city × gift × source)")
     ax.tick_params(labelsize=12)
-    path = OUT_DIR / "live-vs-proxy-signals.png"
+    path = _chart_path("live-vs-proxy-signals")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path
@@ -396,7 +402,7 @@ def chart_cohort(con: duckdb.DuckDBPyConnection) -> Path:
     ax.spines[["top"]].set_visible(False)
     ax2.spines[["top", "right"]].set_visible(False)
     ax2.grid(False)
-    path = OUT_DIR / "cohort-breakdown.png"
+    path = _chart_path("cohort-breakdown")
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
     return path

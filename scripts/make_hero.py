@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate assets/hero-ni-yuletide-pulse.png — 2× render, downscale to 1600×500."""
+"""Generate assets/hero-ni-yuletide-pulse-v2026xmas.png — 2× render, downscale to 1600×500."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 REPO = Path(__file__).resolve().parent.parent
-OUT = REPO / "assets" / "hero-ni-yuletide-pulse.png"
+OUT = REPO / "assets" / "hero-ni-yuletide-pulse-v2026xmas.png"
 FONT_DIR = REPO / "assets" / "fonts"
 GEO = REPO / "assets" / "geo" / "ni-outline.json"
 
