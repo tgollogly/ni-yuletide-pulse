@@ -5,6 +5,7 @@ description = "Northern Ireland Christmas gift trend research and statistical va
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
+authors = [{ name = "Thomas Gollogly" }]
 dependencies = [
     "duckdb>=1.1.0",
     "fastapi>=0.115.0",
