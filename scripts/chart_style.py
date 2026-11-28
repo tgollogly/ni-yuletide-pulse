@@ -10,8 +10,6 @@ import numpy as np
 from matplotlib import colors as mcolors
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
-from matplotlib.patches import Patch
-
 from src.config import LGD_REGISTRY, STATUS_COLORS
 
 REPO = Path(__file__).resolve().parent.parent
@@ -58,11 +56,42 @@ SCORE_BANDS: tuple[tuple[float, str, str], ...] = (
     (SCORE_BAND_MODERATE_MIN, "Moderate", "#C58800"),
     (0.0, "Weaker", "#A8B0BC"),
 )
-SCORE_BAND_CAPTION = (
-    f"Score bands on 0–100 scale: Strong ≥{SCORE_BAND_STRONG_MIN:g}, "
-    f"Moderate {SCORE_BAND_MODERATE_MIN:g}–{SCORE_BAND_STRONG_MIN - 0.01:.2f}, "
-    f"Weaker <{SCORE_BAND_MODERATE_MIN:g}"
+SCORE_BAND_SHORT = (
+    f"Bands: Strong ≥{SCORE_BAND_STRONG_MIN:g} · Moderate {SCORE_BAND_MODERATE_MIN:g}–69.9 · Weaker <{SCORE_BAND_MODERATE_MIN:g}"
 )
+GOLD_ACCENT = "#C9A227"
+
+# Okabe–Ito (colour-blind safe)
+OKABE_ITO: list[str] = [
+    "#0072B2",  # blue
+    "#E69F00",  # orange
+    "#009E73",  # bluish green
+    "#D55E00",  # vermillion
+    "#CC79A7",  # reddish purple
+    "#56B4E9",  # sky blue
+]
+
+GIFT_COLOUR_BY_SLUG: dict[str, str] = {
+    "smart-home-speaker": OKABE_ITO[0],
+    "board-games": OKABE_ITO[1],
+    "craft-gin-set": OKABE_ITO[3],
+    "experience-voucher": OKABE_ITO[4],
+    "kids-stem-kit": OKABE_ITO[5],
+    "thermal-mug": OKABE_ITO[2],
+}
+
+GIFT_COLOUR_BY_LABEL: dict[str, str] = {
+    "Smart Home Speaker": GIFT_COLOUR_BY_SLUG["smart-home-speaker"],
+    "Board Games": GIFT_COLOUR_BY_SLUG["board-games"],
+    "Craft Gin Gift Set": GIFT_COLOUR_BY_SLUG["craft-gin-set"],
+    "Local Experience Voucher": GIFT_COLOUR_BY_SLUG["experience-voucher"],
+    "Kids STEM Kit": GIFT_COLOUR_BY_SLUG["kids-stem-kit"],
+    "Insulated Thermal Mug": GIFT_COLOUR_BY_SLUG["thermal-mug"],
+}
+
+LIVE_SERIES_COLOUR = "#009E73"
+PROXY_SERIES_COLOUR = "#D55E00"
+COHORT_POP_COLOUR = "#0072B2"
 
 
 def score_band(value: float) -> tuple[str, str]:
@@ -76,10 +105,19 @@ def score_band_colour(value: float) -> str:
     return score_band(value)[1]
 
 
-def score_heatmap_norm() -> tuple[mcolors.BoundaryNorm, mcolors.ListedColormap]:
-    bounds = [0.0, SCORE_BAND_MODERATE_MIN, SCORE_BAND_STRONG_MIN, 100.01]
-    cmap = mcolors.ListedColormap([SCORE_BANDS[2][2], SCORE_BANDS[1][2], SCORE_BANDS[0][2]])
-    return mcolors.BoundaryNorm(bounds, cmap.N), cmap
+def festive_score_cmap() -> mcolors.LinearSegmentedColormap:
+    """Red → gold → green ramp tuned for ~64–72 score spread (colour-blind friendly)."""
+    return mcolors.LinearSegmentedColormap.from_list(
+        "yuletide_score",
+        ["#B2182B", "#E8A317", "#1A9641"],
+        N=256,
+    )
+
+
+def heatmap_text_for_value(value: float, cmap: mcolors.Colormap, vmin: float, vmax: float) -> str:
+    t = (value - vmin) / max(vmax - vmin, 1e-6)
+    rgba = cmap(np.clip(t, 0, 1))
+    return label_contrast_on_bar(mcolors.to_hex(rgba))
 
 
 def label_contrast_on_bar(colour: str) -> str:
@@ -88,27 +126,47 @@ def label_contrast_on_bar(colour: str) -> str:
     return "white" if lum < 0.52 else INK
 
 
-def add_score_band_legend(fig: Figure, *, y: float = 0.835) -> None:
-    ordered = list(reversed(SCORE_BANDS))
-    handles = [Patch(facecolor=c, edgecolor="none", label=f"{lab} ({_band_range_text(f)})") for f, lab, c in ordered]
-    fig.legend(
-        handles=handles,
-        loc="upper left",
-        bbox_to_anchor=(0.10, y),
-        ncol=3,
-        frameon=False,
-        handleheight=1.1,
-        handlelength=1.4,
-        columnspacing=1.2,
+def score_band_short_label(value: float) -> str:
+    label, _ = score_band(value)
+    return {"Strong demand": "Strong", "Moderate": "Moderate", "Weaker": "Weaker"}.get(label, label)
+
+
+def gift_colour(label: str) -> str:
+    return GIFT_COLOUR_BY_LABEL.get(label, OKABE_ITO[0])
+
+
+def slug_colour(slug: str) -> str:
+    return GIFT_COLOUR_BY_SLUG.get(slug, OKABE_ITO[0])
+
+
+def draw_band_badge(
+    ax: Axes,
+    x: float,
+    y: float,
+    value: float,
+    *,
+    ha: str = "left",
+    va: str = "center",
+) -> None:
+    _, band_colour = score_band(value)
+    ax.text(
+        x,
+        y,
+        score_band_short_label(value),
+        ha=ha,
+        va=va,
+        fontsize=10,
+        fontweight="700",
+        color=INK,
+        zorder=6,
+        bbox={
+            "boxstyle": "round,pad=0.22",
+            "facecolor": "white",
+            "edgecolor": band_colour,
+            "linewidth": 2.0,
+            "alpha": 0.95,
+        },
     )
-
-
-def _band_range_text(floor: float) -> str:
-    if floor >= SCORE_BAND_STRONG_MIN:
-        return f"≥{floor:g}"
-    if floor >= SCORE_BAND_MODERATE_MIN:
-        return f"{floor:g}–{SCORE_BAND_STRONG_MIN - 0.01:.1f}"
-    return f"<{SCORE_BAND_MODERATE_MIN:g}"
 
 
 def annotate_horizontal_bar_values(ax: Axes, bars, values: list[float]) -> None:
@@ -116,9 +174,9 @@ def annotate_horizontal_bar_values(ax: Axes, bars, values: list[float]) -> None:
     for bar, val in zip(bars, values, strict=True):
         colour = bar.get_facecolor()
         if isinstance(colour, (tuple, list, np.ndarray)):
-            fc = mcolors.to_hex(colour[:3]) if len(colour) >= 3 else score_band_colour(val)
+            fc = mcolors.to_hex(colour[:3]) if len(colour) >= 3 else "#0072B2"
         else:
-            fc = score_band_colour(val)
+            fc = str(colour)
         inside = val > xlim * 0.18
         x = val - 0.8 if inside else val + 0.6
         ha = "right" if inside else "left"
@@ -140,20 +198,15 @@ def prepare_figure(
     title: str,
     subtitle: str | None = None,
     source: str | None = None,
-    *,
-    with_score_legend: bool = False,
 ) -> tuple[Figure, Axes]:
     """Figure with non-overlapping title block and bottom source footnote."""
     apply_chart_style()
-    top = 0.72 if with_score_legend else 0.78
     bottom = 0.20 if source else 0.14
     fig, ax = plt.subplots(figsize=figsize)
-    fig.subplots_adjust(top=top, bottom=bottom, left=0.12, right=0.96)
+    fig.subplots_adjust(top=0.78, bottom=bottom, left=0.12, right=0.96)
     fig.text(0.10, 0.94, title, fontsize=16, fontweight="bold", color=INK, ha="left", va="top")
     if subtitle:
-        fig.text(0.10, 0.885, subtitle, fontsize=12, color=MUTED, ha="left", va="top")
-    if with_score_legend:
-        add_score_band_legend(fig)
+        fig.text(0.10, 0.885, subtitle, fontsize=11, color=MUTED, ha="left", va="top")
     if source:
         fig.text(0.10, 0.03, source, fontsize=8, color=MUTED, ha="left", va="bottom")
     ax.set_axisbelow(True)
@@ -170,11 +223,4 @@ def status_color(status: str) -> str:
     return STATUS_COLORS.get(status, "#94A3B8")
 
 
-GIFT_LINE_COLORS = [
-    "#0072B2",
-    "#D55E00",
-    "#009E73",
-    "#CC79A7",
-    "#E69F00",
-    "#56B4E9",
-]
+GIFT_LINE_COLORS = [GIFT_COLOUR_BY_SLUG[s] for s in GIFT_COLOUR_BY_SLUG]

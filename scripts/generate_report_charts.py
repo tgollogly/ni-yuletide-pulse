@@ -21,14 +21,24 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from scripts.chart_style import (  # noqa: E402
-    GIFT_LINE_COLORS,
+    CHART_BG,
+    COHORT_POP_COLOUR,
+    GOLD_ACCENT,
     INK,
-    SCORE_BAND_CAPTION,
+    LIVE_SERIES_COLOUR,
+    MUTED,
+    OKABE_ITO,
+    PROXY_SERIES_COLOUR,
+    SCORE_BAND_SHORT,
+    apply_chart_style,
     annotate_horizontal_bar_values,
+    draw_band_badge,
+    festive_score_cmap,
+    gift_colour,
+    heatmap_text_for_value,
     label_contrast_on_bar,
     prepare_figure,
-    score_band_colour,
-    score_heatmap_norm,
+    slug_colour,
 )
 from src.ingestion.catalog import GIFT_WIKI_ARTICLE, GIFT_WIKI_LABEL  # noqa: E402
 
@@ -59,10 +69,6 @@ def _wrap(label: str, width: int = 18) -> str:
     return "\n".join(textwrap.wrap(label, width=width)) if len(label) > width else label
 
 
-def _heatmap_text_color(value: float) -> str:
-    return label_contrast_on_bar(score_band_colour(value))
-
-
 def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
     df = con.execute(
         """
@@ -76,16 +82,18 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
     fig, ax = prepare_figure(
         (10.5, 6.4),
         "Which gifts show the strongest demand signals this Christmas?",
-        "Score 0–100 (higher = stronger blended public-interest signals; not retail sales). "
-        + SCORE_BAND_CAPTION,
+        f"0–100 score (public-interest blend; not sales). {SCORE_BAND_SHORT} — badges on bars.",
         SOURCE_FOOTER,
-        with_score_legend=True,
     )
     rev_labels = labels[::-1]
     rev_scores = scores[::-1]
-    bar_colours = [score_band_colour(v) for v in rev_scores]
+    bar_colours = [gift_colour(lab) for lab in rev_labels]
     bars = ax.barh(rev_labels, rev_scores, color=bar_colours, height=0.62, zorder=3)
-    ylabels = [f"{lab}  (#1)" if lab == top_label else lab for lab in rev_labels]
+    for bar, lab in zip(bars, rev_labels, strict=True):
+        if lab == top_label:
+            bar.set_edgecolor(GOLD_ACCENT)
+            bar.set_linewidth(2.8)
+    ylabels = [f"★ {lab}  (#1)" if lab == top_label else lab for lab in rev_labels]
     ax.set_yticks(range(len(rev_labels)))
     ax.set_yticklabels(ylabels)
     for tick, lab in zip(ax.get_yticklabels(), rev_labels, strict=True):
@@ -93,6 +101,8 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
             tick.set_fontweight("bold")
             tick.set_fontsize(13)
     annotate_horizontal_bar_values(ax, bars, rev_scores)
+    for bar, val in zip(bars, rev_scores, strict=True):
+        draw_band_badge(ax, 99.2, bar.get_y() + bar.get_height() / 2, val, ha="right")
     ax.set_xlabel("Average demand score (all councils)")
     ax.set_xlim(0, 100)
     ax.tick_params(axis="both", labelsize=13)
@@ -114,31 +124,26 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
     fig, ax = prepare_figure(
         (12, 7.0),
         "Leading gift signal in each council area",
-        "Bar height = top gift score in that council; colour = same score bands as other charts. "
-        + SCORE_BAND_CAPTION,
+        f"Bar fill = council colour. {SCORE_BAND_SHORT} — badge on each bar.",
         SOURCE_FOOTER,
-        with_score_legend=True,
     )
     x = np.arange(len(df))
     vals = df["validated_demand_score"].tolist()
-    bar_colours = [score_band_colour(v) for v in vals]
-    bars = ax.bar(x, vals, color=bar_colours, width=0.62, zorder=3)
+    bars = ax.bar(x, vals, color=df["color_hex"].tolist(), width=0.62, zorder=3, edgecolor="white", linewidth=1.2)
     ax.set_xticks(x)
-    xt = []
-    for r in df.itertuples():
-        xt.append(f"{r.city_name}\n{r.gift_label}")
-    ax.set_xticklabels([_wrap(t, 24) for t in xt], fontsize=12)
-    for tick, row in zip(ax.get_xticklabels(), df.itertuples(), strict=True):
-        tick.set_color(row.color_hex)
-        tick.set_fontweight("600")
+    ax.set_xticklabels(
+        [_wrap(f"{r.city_name}\n{r.gift_label}", 22) for r in df.itertuples()],
+        fontsize=12,
+        fontweight="600",
+    )
     fig.subplots_adjust(bottom=0.30)
     ax.set_ylabel("Demand score (0–100)")
     ax.set_ylim(0, 100)
     ax.tick_params(axis="y", labelsize=13)
-    for bar, val in zip(bars, vals, strict=True):
-        fc = score_band_colour(val)
-        y = val - 3 if val > 12 else val + 1.2
-        va = "top" if val > 12 else "bottom"
+    for bar, val, row in zip(bars, vals, df.itertuples(), strict=True):
+        fc = row.color_hex
+        y = val - 4 if val > 14 else val + 1.5
+        va = "top" if val > 14 else "bottom"
         ax.text(
             bar.get_x() + bar.get_width() / 2,
             y,
@@ -147,8 +152,16 @@ def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
             va=va,
             fontsize=13,
             fontweight="600",
-            color=label_contrast_on_bar(fc) if val > 12 else INK,
+            color=label_contrast_on_bar(fc) if val > 14 else INK,
             zorder=4,
+        )
+        draw_band_badge(
+            ax,
+            bar.get_x() + bar.get_width() / 2,
+            min(val + 2.8, 98),
+            val,
+            ha="center",
+            va="bottom",
         )
     path = OUT_DIR / "per-city-top-signal.png"
     fig.savefig(path, bbox_inches="tight")
@@ -168,34 +181,33 @@ def chart_heatmap(con: duckdb.DuckDBPyConnection) -> Path:
             row = df[(df["city_name"] == city) & (df["gift_label"] == gift)]
             if not row.empty:
                 grid[i, j] = float(row.iloc[0]["validated_demand_score"])
-    norm, cmap = score_heatmap_norm()
+    vmin, vmax = float(grid.min()), float(grid.max())
+    cmap = festive_score_cmap()
     fig, ax = prepare_figure(
         (11.5, 6.6),
         "Demand score by council and gift",
-        "Cell colour uses the same score bands as the bar charts. " + SCORE_BAND_CAPTION,
+        f"Continuous red→gold→green scale ({vmin:.1f}–{vmax:.1f} in this run). {SCORE_BAND_SHORT}",
         SOURCE_FOOTER,
-        with_score_legend=True,
     )
     ax.grid(False)
-    im = ax.imshow(grid, aspect="auto", cmap=cmap, norm=norm, zorder=1)
-    # Thin white cell borders via minor grid
+    im = ax.imshow(grid, aspect="auto", cmap=cmap, vmin=vmin, vmax=vmax, zorder=1)
     ax.set_xticks(np.arange(-0.5, len(gifts), 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(cities), 1), minor=True)
     ax.grid(which="minor", color="white", linestyle="-", linewidth=1.2, zorder=2)
     ax.tick_params(which="minor", bottom=False, left=False)
     ax.set_xticks(range(len(gifts)))
     ax.set_xticklabels([_wrap(g, 12) for g in gifts], rotation=40, ha="right", fontsize=12)
-    fig.subplots_adjust(bottom=0.28)
+    fig.subplots_adjust(bottom=0.28, right=0.88)
     ax.set_yticks(range(len(cities)))
     ax.set_yticklabels(cities, fontsize=13)
     for i in range(len(cities)):
         for j in range(len(gifts)):
             val = grid[i, j]
-            col = _heatmap_text_color(val)
+            col = heatmap_text_for_value(val, cmap, vmin, vmax)
             ax.text(j, i, f"{val:.0f}", ha="center", va="center", fontsize=12, fontweight="600", color=col, zorder=3)
-    cbar = fig.colorbar(im, ax=ax, fraction=0.028, pad=0.02, ticks=[33.5, 68.5, 85.0])
-    cbar.ax.set_yticklabels([f"Weaker (<67)", f"Moderate", f"Strong (≥70)"], fontsize=10)
-    cbar.set_label("Demand score (0–100)", fontsize=11)
+    cbar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02)
+    cbar.set_label("Demand score", fontsize=11)
+    cbar.ax.tick_params(labelsize=10)
     path = OUT_DIR / "score-heatmap.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -224,29 +236,31 @@ def chart_live_trend() -> Path:
 
     data = json.loads(series_path.read_text(encoding="utf-8"))
     items = sorted(data.items())
-
-    fig, axes = plt.subplots(3, 2, figsize=(12, 7.2))
-    fig.subplots_adjust(top=0.82, bottom=0.10, left=0.08, right=0.96, hspace=0.45, wspace=0.25)
-    fig.text(0.08, 0.94, "Live Wikipedia attention (gift articles)", fontsize=15, fontweight="bold", color="#0F172A")
-    fig.text(0.08, 0.895, "7-day rolling mean — see report for gift → article mapping", fontsize=10, color="#64748B")
-    fig.text(0.08, 0.03, "Source: Wikimedia Pageviews REST API · en.wikipedia", fontsize=8, color="#64748B")
+    apply_chart_style()
+    fig, axes = plt.subplots(3, 2, figsize=(12, 7.4))
+    fig.patch.set_facecolor(CHART_BG)
+    fig.subplots_adjust(top=0.82, bottom=0.10, left=0.08, right=0.96, hspace=0.48, wspace=0.28)
+    fig.text(0.08, 0.94, "Live Wikipedia attention (gift articles)", fontsize=16, fontweight="bold", color=INK)
+    fig.text(0.08, 0.895, "Global en.wikipedia · 7-day mean · colours match gift palette", fontsize=11, color=MUTED)
+    fig.text(0.08, 0.03, "Source: Wikimedia Pageviews REST API · en.wikipedia", fontsize=8, color=MUTED)
 
     axes_flat = np.atleast_1d(axes).flat
     for idx, (slug, points) in enumerate(items):
         ax = axes_flat[idx]
+        ax.set_facecolor(CHART_BG)
         ax.set_axisbelow(True)
         ax.grid(True, axis="y", color="#E2E8F0", linewidth=0.5, alpha=0.8)
         points = sorted(points, key=lambda p: p["date"])
         dates = [datetime.strptime(p["date"], "%Y%m%d") for p in points][-50:]
         views = [max(1.0, float(p["views"])) for p in points][-50:]
         smooth = _rolling_mean(views, 7)
-        color = GIFT_LINE_COLORS[idx % len(GIFT_LINE_COLORS)]
+        color = slug_colour(slug)
         label = GIFT_WIKI_LABEL.get(slug, slug)
         article = GIFT_WIKI_ARTICLE.get(slug, "?")
-        ax.plot(dates, smooth, linewidth=1.8, color=color, zorder=3)
-        ax.set_title(f"{label} · `{article}`", fontsize=9, loc="left", pad=4)
-        ax.set_ylabel("7d mean", fontsize=8)
-        ax.tick_params(labelsize=7)
+        ax.plot(dates, smooth, linewidth=2.2, color=color, zorder=3)
+        ax.set_title(f"{label} · {article}", fontsize=11, loc="left", pad=4, color=color, fontweight="600")
+        ax.set_ylabel("7d mean", fontsize=10)
+        ax.tick_params(labelsize=10)
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
         ax.spines[["top", "right"]].set_visible(False)
         if max(smooth) > min(smooth) * 20:
@@ -268,12 +282,34 @@ def chart_signal_origins() -> Path:
         rows = json.loads((snap / "trend_signals.json").read_text(encoding="utf-8"))
     live = sum(1 for r in rows if r.get("live_enriched"))
     proxy = len(rows) - live if rows else 0
-    fig, ax = prepare_figure((8, 4.8), "Live vs fallback signals", f"Total rows: {live + proxy}", SOURCE_FOOTER)
-    bars = ax.bar(["Live-enriched", "Proxy fallback"], [live, proxy], color=["#009E73", "#94A3B8"], width=0.45, zorder=3)
+    fig, ax = prepare_figure(
+        (8.5, 5.0),
+        "Live vs fallback signals",
+        f"Latest ingest snapshot · {live + proxy} trend rows total",
+        SOURCE_FOOTER,
+    )
+    bars = ax.bar(
+        ["Live-enriched", "Proxy fallback"],
+        [live, proxy],
+        color=[LIVE_SERIES_COLOUR, PROXY_SERIES_COLOUR],
+        width=0.48,
+        zorder=3,
+        edgecolor="white",
+        linewidth=1.2,
+    )
     for bar in bars:
         h = bar.get_height()
-        ax.text(bar.get_x() + bar.get_width() / 2, h + 1, f"{int(h)}", ha="center", fontsize=11, fontweight="600")
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            h + 2,
+            f"{int(h)}",
+            ha="center",
+            fontsize=13,
+            fontweight="600",
+            color=INK,
+        )
     ax.set_ylabel("Signal rows (city × gift × source)")
+    ax.tick_params(labelsize=12)
     path = OUT_DIR / "live-vs-proxy-signals.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
@@ -296,18 +332,24 @@ def chart_cohort(con: duckdb.DuckDBPyConnection) -> Path:
     ).fetchdf()
     merged = demo.merge(scores, on="cohort", how="outer").fillna(0)
     fig, ax = prepare_figure(
-        (11, 5.8), "Cohort mix vs scores", "Demographics from NISRA PxStat when live", SOURCE_FOOTER
+        (11, 5.8),
+        "Cohort mix vs scores",
+        "Blue bars = NISRA population share % · right bars = mean gift score by cohort",
+        SOURCE_FOOTER,
     )
     x = np.arange(len(merged))
-    ax.bar(x - 0.18, merged["pop_pct"], width=0.36, color="#0072B2", label="Population share %", zorder=3)
+    ax.bar(x - 0.18, merged["pop_pct"], width=0.36, color=COHORT_POP_COLOUR, label="Population %", zorder=3)
     ax2 = ax.twinx()
-    ax2.bar(x + 0.18, merged["avg_score"], width=0.36, color="#009E73", alpha=0.9, zorder=3)
+    score_cols = [OKABE_ITO[i % len(OKABE_ITO)] for i in range(len(merged))]
+    ax2.bar(x + 0.18, merged["avg_score"], width=0.36, color=score_cols, alpha=0.92, zorder=3)
     ax2.set_axisbelow(True)
     ax.set_xticks(x)
-    ax.set_xticklabels(merged["cohort"], rotation=32, ha="right")
+    ax.set_xticklabels(merged["cohort"], rotation=32, ha="right", fontsize=11)
     fig.subplots_adjust(bottom=0.22)
-    ax.set_ylabel("Population share (%)")
-    ax2.set_ylabel("Mean score")
+    ax.set_ylabel("Population share (%)", fontsize=12)
+    ax2.set_ylabel("Mean score", fontsize=12)
+    ax.tick_params(labelsize=11)
+    ax2.tick_params(labelsize=11)
     ax.spines[["top"]].set_visible(False)
     ax2.spines[["top", "right"]].set_visible(False)
     ax2.grid(False)

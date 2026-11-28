@@ -59,15 +59,15 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 
 ![Top gifts overall](assets/report/top-gifts-overall.png)
 
-*How to read:* Each bar is the average demand score (0–100) across councils; colour = band (strong ≥70, moderate 67–69.9, weaker &lt;67); **#1** is the top gift; higher means stronger public-interest signals, not sales.
+*How to read:* Each bar is one gift (Okabe–Ito colour); **★ #1** has a gold edge. The badge shows the demand band (Strong / Moderate / Weaker)—not the bar colour. Scores are not sales.
 
 ![Per-city leading signal](assets/report/per-city-top-signal.png)
 
-*How to read:* Each bar is the highest-scoring gift in that council; bar colour matches the same score bands; the council name tint shows which area (not the score).
+*How to read:* Bar fill = council brand colour (Belfast blue, Derry teal, etc.). Badge = score band. Label names the leading gift in that council.
 
 ![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
 
-*How to read:* Seven-day rolling mean of English Wikipedia daily views per gift article—useful context for interest, separate from the blended demand score.
+*How to read:* Each panel uses the same gift colour as the ranking chart; lines are global en.wikipedia 7-day means.
 
 ## How it works
 
