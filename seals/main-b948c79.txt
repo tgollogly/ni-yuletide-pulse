@@ -1,0 +1,4 @@
+commit: b948c798ccf44461cf77f791d70b7adfacf22eb9
+tree: 80026922fa638d238627e270314b0caac827a657
+date: 2026-11-28
+description: NI Yuletide Pulse Christmas release (README, charts, validation, hero, poster) merged via PR #4.

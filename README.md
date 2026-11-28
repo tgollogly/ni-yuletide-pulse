@@ -203,6 +203,26 @@ Wikimedia used the wrong project segment (`en.wikipedia.org` → **404 invalid r
 **AI-assisted build?**  
 Yes—developed with **Cursor** Cloud Agents using the spec-driven workflow (spec → plan → tasks → code → tests).
 
+## Verify the timestamp
+
+Release **`main` @ `b948c798ccf44461cf77f791d70b7adfacf22eb9`** (2026-11-28, Christmas README / charts / validation / hero / poster) is sealed under [`seals/`](seals/):
+
+| File | Contents |
+|------|----------|
+| [`seals/main-b948c79.txt`](seals/main-b948c79.txt) | Commit hash, git tree hash, date, one-line description |
+| [`seals/manifest-b948c79.sha256`](seals/manifest-b948c79.sha256) | SHA-256 digest of every file tracked in that commit |
+
+Each file has a companion [OpenTimestamps](https://opentimestamps.org/) proof (`.ots`) anchored in Bitcoin. Proofs are **pending** until they are included in a Bitcoin block (usually a few hours); until then, verification may report that the calendar attestation is not yet complete.
+
+```bash
+pip install opentimestamps-client
+ots upgrade seals/main-b948c79.txt.ots seals/manifest-b948c79.sha256.ots
+ots verify seals/main-b948c79.txt.ots
+ots verify seals/manifest-b948c79.sha256.ots
+```
+
+`ots verify` checks that the file’s SHA-256 matches the digest attested in the proof.
+
 ## Licensing & attribution
 
 - **Source code:** [MIT LICENSE](LICENSE)
