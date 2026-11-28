@@ -1,0 +1,14 @@
+---
+description: SDD, security, and compliance rules for ni-yuletide-pulse
+globs: "**/*"
+alwaysApply: true
+---
+
+# SDD Engineering & Security
+
+1. Implement only after updating `specs/001-ni-xmas-trends/spec.md` for new behavior; cite `REQ-###` in code and tests.
+2. No personal data; aggregated demographics only. No fabricated retail sales.
+3. VALIDATED requires ≥2 independent open sources in warehouse logic.
+4. Include OGL attribution and legal disclaimer in API, dashboard, PDF, README.
+5. Parameterize SQL; validate API path params; allowlist ingestion URLs.
+6. Use canonical LGD codes and city color palette from `src/config.py`.
