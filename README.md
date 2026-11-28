@@ -29,7 +29,7 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 <a href="assets/report/christmas-poster.jpg"><img src="assets/report/christmas-poster.jpg" width="480" alt="NI Yuletide Pulse Christmas infographic — gift interest scores, not shop sales" /></a>
 
-*Christmas poster (Thomas Gollogly) — [full size](assets/report/christmas-poster.jpg) (864×1152). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
+*Poster: Thomas Gollogly — [full size](assets/report/christmas-poster.jpg) (864×1152). Online interest signals, not retail sales. Hero banner stays at the top of this README; the poster sits here under **Key findings at a glance**.*
 
 From the live warehouse build and snapshot [`20261128T162500`](data/raw/snapshots/20261128T162500/). **Data fetched `2026-11-28T16:25:00Z`; Wikipedia daily series runs through `2026-11-27`.**
 
