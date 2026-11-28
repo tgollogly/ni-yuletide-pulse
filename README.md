@@ -63,7 +63,7 @@ From the latest live warehouse run (log-scaled Wikimedia + neutral Reddit fallba
 
 ![Per-city leading signal](assets/report/per-city-top-signal.png)
 
-*How to read:* Bar fill = council brand colour (Belfast blue, Derry teal, etc.). Badge = score band. Label names the leading gift in that council.
+*How to read:* Three grouped bars per council (top 3 gifts); colours = gift palette from the ranking chart; y-axis zoom 60–75 (not from zero).
 
 ![Live Wikipedia attention](assets/report/live-pageviews-trend.png)
 

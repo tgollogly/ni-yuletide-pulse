@@ -215,6 +215,10 @@ def prepare_figure(
     return fig, ax
 
 
+def gift_legend_handles() -> list[tuple[str, str]]:
+    return [(label, gift_colour(label)) for label in GIFT_COLOUR_BY_LABEL]
+
+
 def city_color_map() -> dict[str, str]:
     return {meta["name"]: meta["color"] for meta in LGD_REGISTRY.values()}
 

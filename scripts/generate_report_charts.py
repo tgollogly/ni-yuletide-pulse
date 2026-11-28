@@ -20,6 +20,8 @@ import numpy as np  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
+from matplotlib.patches import Patch  # noqa: E402
+
 from scripts.chart_style import (  # noqa: E402
     CHART_BG,
     COHORT_POP_COLOUR,
@@ -35,6 +37,7 @@ from scripts.chart_style import (  # noqa: E402
     draw_band_badge,
     festive_score_cmap,
     gift_colour,
+    gift_legend_handles,
     heatmap_text_for_value,
     label_contrast_on_bar,
     prepare_figure,
@@ -115,54 +118,83 @@ def chart_top_gifts(con: duckdb.DuckDBPyConnection) -> Path:
 def chart_per_city(con: duckdb.DuckDBPyConnection) -> Path:
     df = con.execute(
         """
-        SELECT city_name, color_hex, gift_label, validated_demand_score
+        SELECT city_name, gift_label, ROUND(validated_demand_score, 2) AS validated_demand_score
         FROM v_scored_gifts
-        QUALIFY ROW_NUMBER() OVER (PARTITION BY city_name ORDER BY validated_demand_score DESC) = 1
-        ORDER BY city_name
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY city_name ORDER BY validated_demand_score DESC) <= 3
+        ORDER BY city_name, validated_demand_score DESC
         """
     ).fetchdf()
+    cities = sorted(df["city_name"].unique().tolist())
+    n_cities = len(cities)
+    n_groups = 3
     fig, ax = prepare_figure(
-        (12, 7.0),
-        "Leading gift signal in each council area",
-        f"Bar fill = council colour. {SCORE_BAND_SHORT} — badge on each bar.",
+        (13, 7.2),
+        "Top 3 gift signals in each council area",
+        "Grouped bars = top three gifts per council; colours match the gift ranking chart. Y-axis 60–75 (not from zero).",
         SOURCE_FOOTER,
     )
-    x = np.arange(len(df))
-    vals = df["validated_demand_score"].tolist()
-    bars = ax.bar(x, vals, color=df["color_hex"].tolist(), width=0.62, zorder=3, edgecolor="white", linewidth=1.2)
+    fig.subplots_adjust(top=0.72, bottom=0.22, left=0.10, right=0.98)
+    x = np.arange(n_cities)
+    bar_w = 0.24
+    offsets = (np.arange(n_groups) - (n_groups - 1) / 2) * bar_w
+    y_floor, y_ceil = 60.0, 75.0
+    all_bars = []
+    for rank in range(n_groups):
+        heights: list[float] = []
+        colours: list[str] = []
+        for city in cities:
+            sub = df[(df["city_name"] == city)].iloc[rank : rank + 1]
+            if sub.empty:
+                heights.append(0.0)
+                colours.append("#CCCCCC")
+            else:
+                heights.append(float(sub.iloc[0]["validated_demand_score"]))
+                colours.append(gift_colour(str(sub.iloc[0]["gift_label"])))
+        bars = ax.bar(
+            x + offsets[rank],
+            heights,
+            width=bar_w * 0.92,
+            color=colours,
+            zorder=3,
+            edgecolor="white",
+            linewidth=0.8,
+        )
+        all_bars.append((bars, heights, colours))
+
     ax.set_xticks(x)
-    ax.set_xticklabels(
-        [_wrap(f"{r.city_name}\n{r.gift_label}", 22) for r in df.itertuples()],
-        fontsize=12,
-        fontweight="600",
-    )
-    fig.subplots_adjust(bottom=0.30)
+    ax.set_xticklabels(cities, fontsize=13, color=INK, fontweight="500")
     ax.set_ylabel("Demand score (0–100)")
-    ax.set_ylim(0, 100)
-    ax.tick_params(axis="y", labelsize=13)
-    for bar, val, row in zip(bars, vals, df.itertuples(), strict=True):
-        fc = row.color_hex
-        y = val - 4 if val > 14 else val + 1.5
-        va = "top" if val > 14 else "bottom"
-        ax.text(
-            bar.get_x() + bar.get_width() / 2,
-            y,
-            f"{val:.1f}",
-            ha="center",
-            va=va,
-            fontsize=13,
-            fontweight="600",
-            color=label_contrast_on_bar(fc) if val > 14 else INK,
-            zorder=4,
-        )
-        draw_band_badge(
-            ax,
-            bar.get_x() + bar.get_width() / 2,
-            min(val + 2.8, 98),
-            val,
-            ha="center",
-            va="bottom",
-        )
+    ax.set_ylim(y_floor, y_ceil)
+    ax.axhline(y_floor, color=MUTED, linewidth=0.8, linestyle="--", alpha=0.6, zorder=1)
+    ax.text(0.01, 0.98, "Y-axis zoomed; does not start at zero", transform=ax.transAxes, fontsize=9, color=MUTED, va="top")
+    ax.tick_params(axis="y", labelsize=12)
+    for bars, heights, colours in all_bars:
+        for bar, val, fc in zip(bars, heights, colours, strict=True):
+            if val <= 0:
+                continue
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                val + 0.25,
+                f"{val:.1f}",
+                ha="center",
+                va="bottom",
+                fontsize=10,
+                fontweight="600",
+                color=INK,
+                zorder=4,
+            )
+
+    handles = [Patch(facecolor=c, edgecolor="white", label=lab) for lab, c in gift_legend_handles()]
+    ax.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=3,
+        frameon=False,
+        fontsize=10,
+        handlelength=1.2,
+        columnspacing=1.4,
+    )
     path = OUT_DIR / "per-city-top-signal.png"
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
