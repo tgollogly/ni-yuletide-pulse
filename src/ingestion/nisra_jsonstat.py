@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import numpy as np
@@ -68,7 +68,7 @@ def parse_demographics_from_cube(cube: dict[str, Any], *, source: str) -> list[d
     values = np.array(cube["value"], dtype=float)
     year = _latest_year(cube)
     rows: list[dict[str, Any]] = []
-    captured = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    captured = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     for lgd, meta in LGD_REGISTRY.items():
         band_totals: dict[str, float] = {}

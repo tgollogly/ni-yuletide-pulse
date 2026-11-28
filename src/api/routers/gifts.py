@@ -4,7 +4,12 @@ import re
 
 from fastapi import APIRouter, HTTPException, Query
 
-from src.api.schemas import GiftAuditResponse, SignalAuditRow, TrendingGiftRow, TrendingGiftsResponse
+from src.api.schemas import (
+    GiftAuditResponse,
+    SignalAuditRow,
+    TrendingGiftRow,
+    TrendingGiftsResponse,
+)
 from src.warehouse.engine import query_gift_audit, query_scored_gift, query_trending
 
 router = APIRouter(prefix="/api/v1/gifts", tags=["gifts"])

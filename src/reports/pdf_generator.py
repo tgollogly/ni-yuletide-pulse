@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import io
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
@@ -110,7 +110,7 @@ def generate_pdf(output_path: Path | None = None) -> Path:
     t.setStyle(TableStyle(style_commands))
     story.append(t)
 
-    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    ts = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
     story.append(Spacer(1, 0.5 * cm))
     story.append(Paragraph(f"Generated: {ts}", styles["Normal"]))
     story.append(Paragraph(OGL_ATTRIBUTION, styles["Italic"]))

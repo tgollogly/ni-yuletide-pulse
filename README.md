@@ -23,7 +23,7 @@ NI Yuletide Pulse ingests open demographic tables and multi-source trend proxies
 
 ### Key findings at a glance
 
-<!-- Christmas infographic poster: assets/report/christmas-poster.jpg (artist-provided) · embedded here (not in hero). -->
+<!-- Christmas infographic poster: assets/report/christmas-poster.jpg · embedded here (not in hero). -->
 
 <a id="christmas-poster"></a>
 

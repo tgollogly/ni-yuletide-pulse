@@ -13,16 +13,16 @@ import duckdb
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.dates as mdates  # noqa: E402
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from matplotlib.patches import Patch  # noqa: E402
+from matplotlib.patches import Patch
 
-from scripts.chart_style import (  # noqa: E402
+from scripts.chart_style import (
     CHART_BG,
     COHORT_POP_COLOUR,
     GOLD_ACCENT,
@@ -32,17 +32,16 @@ from scripts.chart_style import (  # noqa: E402
     OKABE_ITO,
     PROXY_SERIES_COLOUR,
     SCORE_BAND_SHORT,
-    apply_chart_style,
     annotate_horizontal_bar_values,
+    apply_chart_style,
     draw_band_badge,
     festive_score_cmap,
     gift_colour,
     heatmap_text_for_value,
-    label_contrast_on_bar,
     prepare_figure,
     slug_colour,
 )
-from src.ingestion.catalog import GIFT_WIKI_ARTICLE, GIFT_WIKI_LABEL  # noqa: E402
+from src.ingestion.catalog import GIFT_WIKI_ARTICLE, GIFT_WIKI_LABEL
 
 OUT_DIR = REPO / "assets" / "report"
 RAW = REPO / "data" / "raw"

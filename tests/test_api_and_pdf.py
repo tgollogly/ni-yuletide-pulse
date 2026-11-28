@@ -1,12 +1,11 @@
 """REQ-015: API and PDF tests (REQ-007, REQ-010)."""
 
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
 from src.api.main import app
-from src.config import DEFAULT_PDF, settings
+from src.config import settings
 from src.reports.pdf_generator import generate_pdf
 from src.warehouse.engine import build_warehouse
 

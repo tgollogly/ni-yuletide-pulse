@@ -1,6 +1,5 @@
 """REQ-015: Warehouse and scoring tests (REQ-001, REQ-005, REQ-006)."""
 
-from pathlib import Path
 
 import pytest
 

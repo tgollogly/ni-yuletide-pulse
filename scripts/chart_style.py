@@ -10,6 +10,7 @@ import numpy as np
 from matplotlib import colors as mcolors
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
+
 from src.config import LGD_REGISTRY, STATUS_COLORS
 
 REPO = Path(__file__).resolve().parent.parent
